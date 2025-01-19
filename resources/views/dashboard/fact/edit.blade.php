@@ -31,4 +31,7 @@
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button type="submit" class="btn btn-primary">تحديث الاحصائية</button>
                 </div>
- 
+            </form>
+        </div>
+    </div>
+</div>
