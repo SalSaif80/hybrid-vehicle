@@ -89,7 +89,15 @@
                     <span>جميع الحقوق محفوظة</span> &copy; <a class="text-decoration-none" href="#">شركة
                         المركبة الهجينة</a>.
                 </div>
-                <!-- Designed By <a class="border-bottom" href="https://htmlcodex.com">HTML Codex</a> -->
+                <br>
+                <br>
+                <p class="text-center">
+                    تصميم وبرمجة
+                    <a class="border-bottom" href="https://salsaif.netlify.app/" target="_blank"> سلمان عبد الكريم السيف</a>
+                    
+                    
+                </p>
+                
 
             </div>
         </div>
