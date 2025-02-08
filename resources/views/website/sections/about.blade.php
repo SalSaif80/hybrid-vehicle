@@ -61,7 +61,7 @@
                             </div>
                         </div>
                     </div>
-                    <a href="" class="btn btn-primary py-3 px-5 animated slideInDown">أعرف
+                    {{-- <a href="" class="btn btn-primary py-3 px-5 animated slideInDown">أعرف
                         أكثر
                         &nbsp;
                         <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 24 24">
@@ -72,7 +72,7 @@
                                     d="M3.283 10.94a1.5 1.5 0 0 0 0 2.12l5.656 5.658a1.5 1.5 0 1 0 2.122-2.122L7.965 13.5H19.5a1.5 1.5 0 0 0 0-3H7.965l3.096-3.096a1.5 1.5 0 1 0-2.122-2.121z" />
                             </g>
                         </svg>
-                    </a>
+                    </a> --}}
                 </div>
             </div>
         </div>

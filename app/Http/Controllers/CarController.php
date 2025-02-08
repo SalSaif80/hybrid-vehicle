@@ -9,7 +9,7 @@ use App\Models\GeneralSetting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\DB;
-use App\Jobs\SendCarStatusUpdateEmail;
+// use App\Jobs\SendCarStatusUpdateEmail;
 
 class CarController extends Controller
 {
@@ -121,7 +121,7 @@ class CarController extends Controller
                 $messageContent = "تم استلام السيارة ونتمنى تقييم الورشة عبر هذا الرابط شاكرين: $ratingLink";
             }
 
-            SendCarStatusUpdateEmail::dispatch($validatedData['email'], $car, $messageContent);
+            // SendCarStatusUpdateEmail::dispatch($validatedData['email'], $car, $messageContent);
         }
 
         return redirect()->route('cars.index')->with('success', 'تم تحديث السيارة بنجاح!');
