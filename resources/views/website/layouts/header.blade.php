@@ -7,7 +7,8 @@
    </div>
    <!-- Spinner End -->
 
-   <div class="hidden-element" id="nav-bar-div" style="position: fixed; z-index: 9999; background: rgb(247, 247, 247); width:100%">
+   <div class="hidden-element" id="nav-bar-div"
+       style="position: fixed; z-index: 9999; background: rgb(247, 247, 247); width:100%">
 
        <!-- Topbar Start -->
        <div class="container-fluid bg-light p-0">
@@ -23,8 +24,8 @@
                </div>
                <div class="col-7 px-5 text-end">
                    <div class="h-100 d-inline-flex align-items-center py-3 me-4">
-                       <a href="https://wa.me/966582000406" target="_blank">
-                           <small dir="ltr">966 58 2000 406</small>
+                       <a href="https://wa.me/{{ $settings->phone_number }}" target="_blank">
+                           <small dir="ltr">{{ $settings->phone_number }}</small>
                            &nbsp;
                            <i class="fa fa-phone-alt me-3"></i>
                        </a>
@@ -32,40 +33,57 @@
 
                    &nbsp;
                    <div class="d-none d-lg-inline-flex">
-                       <a class="btn btn-sm-square" style="background-color: #25D366; color: white;"
-                           href="https://api.whatsapp.com/message/KIWGYXDIHMMLE1?autoload=1&app_absent=0"
-                           target="_blank">
-                           <i class="fab fa-whatsapp"></i>
-                       </a>&nbsp;
-                       <a class="btn btn-sm-square" style="background-color: #FFFC00; color: black;"
-                           href="https://www.snapchat.com/add/hybrid.vehicle?share_id=cP9EVa55Yes&locale=ar-AA"
-                           target="_blank">
-                           <i class="fab fa-snapchat-ghost"></i>
-                       </a>&nbsp;
-                       <a class="btn btn-sm-square" style="background-color: #000000; color: white;"
-                           href="https://www.tiktok.com/@hybrid.vehicle?lang=ar" target="_blank">
-                           <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em" viewBox="0 0 24 24">
-                               <g fill="none" fill-rule="evenodd">
-                                   <path
-                                       d="M14 3a1 1 0 0 1 1 1a4.004 4.004 0 0 0 3.2 3.92a1 1 0 1 1-.4 1.96A6 6 0 0 1 15 8.47V17a5 5 0 1 1-5-5a1 1 0 1 1 0 2a3 3 0 1 0 3 3V4a1 1 0 0 1 1-1"
-                                       fill="currentColor" />
-                               </g>
-                           </svg>
-                       </a>&nbsp;
-                       <a class="btn btn-sm-square"
-                           style="background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); color: white;"
-                           href="https://www.instagram.com/hybrid.vehicle/" target="_blank">
-                           <i class="fab fa-instagram"></i>
-                       </a>&nbsp;
-                       <a class="btn btn-sm-square" style="background-color: #FF0000; color: white;"
-                           href="https://www.youtube.com/@ev_carhybird9545" target="_blank">
-                           <i class="fab fa-youtube"></i>
-                       </a>&nbsp;
-                       <a class="btn btn-sm-square" style="background-color: #1877F2; color: white;"
-                           href="https://www.facebook.com/profile.php?id=61550248868491" target="_blank">
-                           <i class="fab fa-facebook-f"></i>
-                       </a>&nbsp;
+                       @if ($settings->whatsapp_link)
+                           <a class="btn btn-sm-square" style="background-color: #25D366; color: white;"
+                               href="{{ $settings->whatsapp_link }}" target="_blank">
+                               <i class="fab fa-whatsapp"></i>
+                           </a>&nbsp;
+                       @endif
+
+                       @if ($settings->snapchat_link)
+                           <a class="btn btn-sm-square" style="background-color: #FFFC00; color: black;"
+                               href="{{ $settings->snapchat_link }}" target="_blank">
+                               <i class="fab fa-snapchat-ghost"></i>
+                           </a>&nbsp;
+                       @endif
+
+                       @if ($settings->tiktok_link)
+                           <a class="btn btn-sm-square" style="background-color: #000000; color: white;"
+                               href="{{ $settings->tiktok_link }}" target="_blank">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="1.2em" height="1.2em"
+                                   viewBox="0 0 24 24">
+                                   <g fill="none" fill-rule="evenodd">
+                                       <path
+                                           d="M14 3a1 1 0 0 1 1 1a4.004 4.004 0 0 0 3.2 3.92a1 1 0 1 1-.4 1.96A6 6 0 0 1 15 8.47V17a5 5 0 1 1-5-5a1 1 0 1 1 0 2a3 3 0 1 0 3 3V4a1 1 0 0 1 1-1"
+                                           fill="currentColor" />
+                                   </g>
+                               </svg>
+                           </a>&nbsp;
+                       @endif
+
+                       @if ($settings->instagram_link)
+                           <a class="btn btn-sm-square"
+                               style="background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF, #515BD4); color: white;"
+                               href="{{ $settings->instagram_link }}" target="_blank">
+                               <i class="fab fa-instagram"></i>
+                           </a>&nbsp;
+                       @endif
+
+                       @if ($settings->youtube_link)
+                           <a class="btn btn-sm-square" style="background-color: #FF0000; color: white;"
+                               href="{{ $settings->youtube_link }}" target="_blank">
+                               <i class="fab fa-youtube"></i>
+                           </a>&nbsp;
+                       @endif
+
+                       @if ($settings->facebook_link)
+                           <a class="btn btn-sm-square" style="background-color: #1877F2; color: white;"
+                               href="{{ $settings->facebook_link }}" target="_blank">
+                               <i class="fab fa-facebook-f"></i>
+                           </a>&nbsp;
+                       @endif
                    </div>
+
 
 
                </div>
@@ -75,18 +93,19 @@
 
 
        <!-- Navbar Start -->
-       <nav class="container navbar navbar-expand-lg navbar-light p-0 " style="border-bottom:1px solid rgba(0, 0, 0, 0.141); ">
+       <nav class="container navbar navbar-expand-lg navbar-light p-0 "
+           style="border-bottom:1px solid rgba(0, 0, 0, 0.141); ">
            <a href="{{ route('home.page') }}" class="navbar-brand d-flex align-items-center">
                <h2 class="m-0 text-primary">
                    &nbsp; المركبة الهجينة
                </h2>
            </a>
-           
+
            <button type="button" class="navbar-toggler mx-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
                onclick="toggleMenuIcon(this)">
                <span class="navbar-toggler-icon"></span>
            </button>
-           
+
            <div class="collapse navbar-collapse" id="navbarCollapse">
                <div class="navbar-nav ms-auto p-4 p-lg-0">
                    <a href="{{ route('home.page') }}"

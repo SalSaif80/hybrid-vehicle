@@ -4,14 +4,13 @@
 @section('css')
 
 
-   
+
 @endsection
 
 @section('content')
 
     @include('website.sections.hero')
     @include('website.sections.services')
-    
     @include('website.sections.fact')
     @include('website.sections.about')
     @include('website.sections.testimonial')

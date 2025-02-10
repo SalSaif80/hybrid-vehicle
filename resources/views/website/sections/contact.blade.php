@@ -11,15 +11,36 @@
 
                     </div>
                     <div class="col-md-4">
-                        <div class="bg-light d-flex flex-column justify-content-center p-4">
-                            <h5 class="text-uppercase"> عام </h5>
-                            <p class="m-0"><i class="fa fa-envelope-open text-primary me-2"></i>info@company.com</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
+                        @if ($settings->email)
+                            <div class="bg-light d-flex flex-column justify-content-center p-4">
+                                <h5 class="text-uppercase">البريد الإلكتروني</h5>
+                                <p class="m-0">
+                                    <i class="fa fa-envelope-open text-primary me-2"></i>
+                                    <a href="mailto:{{ $settings->email }}" class="text-decoration-none text-dark">
+                                        {{ $settings->email }}
+                                    </a>
+                                </p>
+                            </div>
+                        @endif
+                        
+
+                        @if ($settings->phone_number)
+                            <!-- Phone Number Section -->
+                            <div class="bg-light d-flex flex-column justify-content-center p-4 mt-4">
+                                <h5 class="text-uppercase">رقم الجوال</h5>
+                                <p class="m-0">
+                                    <i class="fa fa-phone-alt text-primary me-2"></i>
+                                    <a href="tel:{{ $settings->phone_number }}" class="text-decoration-none text-dark">
+                                        {{ $settings->phone_number }}
+                                    </a>
+                                </p>
+                            </div>
+                        @endif
 
                     </div>
+
                 </div>
+
             </div>
             <div class="col-md-6 wow fadeIn" data-wow-delay="0.1s">
                 <iframe

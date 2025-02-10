@@ -13,9 +13,9 @@
 @endsection
 
 @section('content')
-    <div class="container p-0 mt-5">
+    <div class="mt-5">
 
-        <div class="">
+        <div class="container">
             <div class="card ">
                 <div class="card-header pb-0">
                     <div class="d-flex justify-content-between">

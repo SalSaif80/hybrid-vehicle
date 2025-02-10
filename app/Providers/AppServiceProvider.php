@@ -8,7 +8,10 @@ use App\Models\Technician;
 use App\Models\Service;
 use App\Models\Group;
 use App\Models\Fact;
+use App\Models\AboutUs;
+use App\Models\Bank;
 use App\Models\GeneralSetting;
+use App\Models\WorkingHour;
 use Illuminate\Support\Facades\Schema;
 
 class AppServiceProvider extends ServiceProvider
@@ -30,6 +33,24 @@ class AppServiceProvider extends ServiceProvider
             view()->share('opinions', CustomerOpinion::where('is_enabled', true)->get());
         } else {
             view()->share('opinions', collect()); // Provide an empty collection as a fallback
+        }
+
+        if (Schema::hasTable('about_us')) {
+            view()->share('aboutUs', AboutUs::all());
+        } else {
+            view()->share('aboutUs', collect()); // Provide an empty collection as a fallback
+        }
+
+        if (Schema::hasTable('working_hours')) {
+            view()->share('working_hours', WorkingHour::select('available_days', 'available_time')->get());
+        } else {
+            view()->share('working_hours', collect()); // Provide an empty collection as a fallback
+        }
+
+        if (Schema::hasTable('banks')) {
+            view()->share('banks', Bank::all());
+        } else {
+            view()->share('banks', collect()); // Provide an empty collection as a fallback
         }
 
         if (Schema::hasTable('technicians')) {

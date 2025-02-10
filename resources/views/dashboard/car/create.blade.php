@@ -52,19 +52,19 @@
         <form action="{{ route('cars.store') }}" method="POST" class="row">
             @csrf
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="car_name">اسم السيارة</label>
                 <input type="text" name="car_name" id="car_name" class="form-control" value="{{ old('car_name') }}" required
                     autofocus>
             </div>
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="license_plate">لوحة السيارة</label>
                 <input type="text" name="license_plate" id="license_plate" class="form-control"
                     value="{{ old('license_plate') }}" placeholder="مثلا: ب ح ل 1111" required>
             </div>
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="model_year">موديل السيارة</label>
                 <select name="model_year" id="model_year" class="form-control" required>
                     @php
@@ -79,7 +79,7 @@
                 </select>
             </div>
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="car_type">نوع السيارة</label>
                 <select name="car_type" id="car_type" class="form-control" required>
                     <option value="">اختر نوع السيارة</option>
@@ -91,19 +91,19 @@
             </div>
 
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="owner_name">اسم صاحب السيارة</label>
                 <input type="text" name="owner_name" id="owner_name" class="form-control" value="{{ old('owner_name') }}"
                     required>
             </div>
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="phone_number">رقم الهاتف</label>
                 <input type="text" name="phone_number" id="phone_number" class="form-control" placeholder="966 5********"
                     dir="ltr" value="{{ old('phone_number') }}" required>
             </div>
 
-            <div class="form-group col-4">
+            <div class="form-group col-12 col-lg-4">
                 <label for="email">البريد الإلكتروني</label>
                 <input type="email" name="email" id="email" class="form-control" value="{{ old('email') }}">
             </div>
@@ -126,10 +126,10 @@
                                         name="services[{{ $service->id }}]" id="service-{{ $service->id }}"
                                         value="{{ $service->id }}" data-price="{{ $service->price }}"
                                         {{ in_array($service->id, old('services', [])) ? 'checked' : '' }}>
-                                        &nbsp;
-                                        &nbsp;
-                                        &nbsp;
-                                        &nbsp;
+                                    &nbsp;
+                                    &nbsp;
+                                    &nbsp;
+                                    &nbsp;
                                     <label class="form-check-label" for="service-{{ $service->id }}">
                                         <span class="ms-2">اختر هذه الخدمة</span>
                                     </label>
@@ -157,7 +157,8 @@
 
             <div class="form-group col-4">
                 <label for="tax">القيمة المضافة</label>
-                <input type="text" name="tax" id="tax" class="form-control" value={{ $tax_rate }} readonly>
+                <input type="text" name="tax" id="tax" class="form-control" value={{ $tax_rate }}
+                    readonly>
             </div>
 
             <!-- Total Calculation Fields -->

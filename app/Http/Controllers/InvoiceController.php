@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Invoice;
 use App\Models\Car;
+use App\Models\GeneralSetting;
 use App\Models\Service;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,8 @@ class InvoiceController extends Controller
         $services = Car::with('services')->findOrFail($id);
 
         $invoice = Invoice::with('car')->findOrFail($id);
-        // return $invoice;
+        $settings = GeneralSetting::first(['tax', 'tax_number', 'phone_number', 'email']);
+        // return $settings;
         return view('dashboard.invoices.print', compact('invoice', 'services'));
     }
 

@@ -25,6 +25,7 @@ class CarController extends Controller
     {
         $services = Service::all();
         $tax_rate = GeneralSetting::first()->tax;
+
         return view('dashboard.car.create', compact('services', 'tax_rate'));
     }
 
@@ -76,10 +77,8 @@ class CarController extends Controller
     public function edit(Car $car)
     {
         $allServices = Service::all();
-        $tax_rate = GeneralSetting::first()->tax;
         $selectedServices = $car->services()->pluck('services.id')->toArray();
-
-        return view('dashboard.car.edit', compact('car', 'allServices', 'selectedServices', 'tax_rate'));
+        return view('dashboard.car.edit', compact('car', 'allServices', 'selectedServices'));
     }
 
     public function update(Request $request, $id)

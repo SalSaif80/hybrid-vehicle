@@ -23,12 +23,12 @@
 
         <div class="col-xl-12">
             <h2>الموظفين </h2>
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTechnicianModal">
+            <button type="button" class="btn btn-primary my-3" data-bs-toggle="modal" data-bs-target="#addTechnicianModal">
                 إضافة موظف جديد
             </button>
 
             @include('dashboard.technician.create')
-            <div class="card mg-b-20">
+            <div class=" card mg-b-20">
                 <div class="card-header pb-0">
                     <div class="d-flex justify-content-between">
                         <h4 class="card-title mg-b-0">الموظفين </h4>

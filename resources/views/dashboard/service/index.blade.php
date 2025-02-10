@@ -13,7 +13,7 @@
 @endsection
 
 @section('content')
-    <div class="container mt-3">
+    <div class="mt-3">
 
         <div class="col-xl-12">
             <h2>قائمة الخدمات المفردة</h2>

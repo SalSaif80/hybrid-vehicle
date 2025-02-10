@@ -10,6 +10,8 @@ use App\Http\Controllers\SocialMediaController;
 use App\Http\Controllers\TechnicianController;
 use App\Http\Controllers\FactController;
 use App\Http\Controllers\GeneralSettingController;
+use App\Http\Controllers\AboutUsController;
+use App\Http\Controllers\WorkingHourController;
 // use App\Models\SocialMedia;
 use App\Models\CustomerOpinion;
 
@@ -23,9 +25,9 @@ Route::get('our-services', function () {
     return view('website.pages.services');
 })->name('our.services');
 
-Route::get('about-us', function () {
-    return view('website.pages.about');
-})->name('about.us');
+// Route::get('about-us', function () {
+
+// })->name('about.us');
 
 Route::get('what-our-customers-say', function () {
     return view('website.pages.customer-opinions');
@@ -38,6 +40,8 @@ Route::get('our-team', function () {
 Route::get('contact-us', function () {
     return view('website.pages.contact');
 })->name('contact');
+
+Route::get('/about-us', [AboutUsController::class, 'index'])->name('about.us');
 
 Route::get('/t', function () {
     return view('dashboard.table-data');
@@ -84,6 +88,23 @@ Route::middleware('auth')
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
         Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+        Route::get('banks_accounts', function () {
+            return view('dashboard.bank_account.index');
+        })->name('dashboard.account_bank');
+
+        Route::get('/about-us', [AboutUsController::class, 'dashboardIndex'])->name('dashboard.about-us.create');
+        Route::get('/about-us/create', [AboutUsController::class, 'create'])->name('about-us.create');
+        Route::post('/about-us', [AboutUsController::class, 'store'])->name('about-us.store');
+        Route::get('/about-us/{id}/edit', [AboutUsController::class, 'edit'])->name('about-us.edit');
+        Route::put('/about-us/{id}', [AboutUsController::class, 'update'])->name('about-us.update');
+        Route::delete('/about-us/{id}', [AboutUsController::class, 'destroy'])->name('about-us.destroy');
+
+        Route::get('/working-hour', [WorkingHourController::class, 'dashboardIndex'])->name('dashboard.working-hour');
+        Route::post('/working-hour', [WorkingHourController::class, 'store'])->name('store.working-hour');
+        Route::get('/working-hour/{id}/edit', [WorkingHourController::class, 'edit'])->name('edit.working-hour');
+        Route::put('/working-hour/{id}', [WorkingHourController::class, 'update'])->name('update.working-hour');
+        Route::delete('/working-hour/{id}', [WorkingHourController::class, 'destroy'])->name('destroy.working-hour');
     });
 
 require __DIR__ . '/auth.php';

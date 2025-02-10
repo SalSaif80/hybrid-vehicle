@@ -21,7 +21,22 @@
                     </h1>
 
                     <div class="row g-4 mb-3 pb-3">
-                        <div class="col-12 wow fadeIn" data-wow-delay="0.1s">
+                        @foreach ($aboutUs as $item)
+                            <div class="col-12 wow fadeIn" data-wow-delay="0.1s">
+                                <div class="d-flex">
+                                    <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1"
+                                        style="width: 45px; height: 45px;">
+                                        <span class="fw-bold text-secondary">{{ $loop->iteration }}</span>
+                                    </div>
+                                    &nbsp;&nbsp;
+                                    <div class="ps-3">
+                                        <h6>{{ $item->title }}</h6>
+                                        <span>{{ $item->description }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                        {{-- <div class="col-12 wow fadeIn" data-wow-delay="0.1s">
                             <div class="d-flex">
                                 <div class="bg-light d-flex flex-shrink-0 align-items-center justify-content-center mt-1"
                                     style="width: 45px; height: 45px;">
@@ -59,7 +74,7 @@
                                     <span>أفضل فريق عمل متخصص حائز على جوائز في صيانة السيارات</span>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
                     </div>
                     {{-- <a href="" class="btn btn-primary py-3 px-5 animated slideInDown">أعرف
                         أكثر

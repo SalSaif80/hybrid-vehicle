@@ -77,9 +77,10 @@
                             <td class="w-1/2 align-top text-right">
                                 <div class="text-sm text-neutral-600">
                                     <p class="font-bold">الرياض- مخرج 10</p>
-                                    <p style="margin: 5px 0px ">الرقم الضريبي: 30074210260000</p>
+                                    <p style="margin: 5px 0px ">الرقم الضريبي: {{ $settings->tax_number }}</p>
                                     <p style="margin: 5px 0px ">البائع: {{ Auth::user()->name }}</p>
-                                    <p style="margin: 5px 0px ">للتواصل: 0582000406</p>
+                                    <p style="margin: 5px 0px ">للتواصل: {{ $settings->phone_number }} -
+                                        {{ $settings->email }}</p>
                                 </div>
                             </td>
                         </tr>
@@ -213,22 +214,40 @@
                 </table>
             </div>
 
-            <div class="px-14 text-sm text-neutral-700">
-                <p class="text-main font-bold">تفاصيل الدفع</p>
-                <p style="margin:  5px 0px;">بنك الراجحي</p>
+            @if ($banks->isNotEmpty() && $banks->pluck('accounts')->flatten()->isNotEmpty())
+                <div class="px-14 text-sm text-neutral-700">
+                    <p class="text-main font-bold">تفاصيل الدفع</p>
 
-                <p style="margin:  5px 0px;">رقم الحساب: 481606060606060</p>
-                <p style="margin:  5px 0px;">رقم الأيبان: 4180000100606060606060606</p>
+                    @forelse ($banks as $bank)
+                        <!-- التحقق إذا كان البنك يحتوي على حسابات -->
+                        @if ($bank->accounts->isNotEmpty())
+                            <div class="mb-4">
+                                <p class="font-medium">{{ $bank->name }}</p>
 
-            </div>
+                                @foreach ($bank->accounts as $account)
+                                    <div style="margin: 5px 0px;">
+                                        <p>رقم الحساب: <span class="font-bold">{{ $account->account_number }}</span>
+                                        </p>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    @empty
+                        <!-- في حالة عدم وجود أي بنوك -->
+                        <p class="text-neutral-500">لا توجد بنوك مسجلة.</p>
+                    @endforelse
+                </div>
+            @endif
+
+
 
             <div class="px-14 py-10 text-sm text-neutral-700">
                 <footer class="fixed bottom-0 left-0 bg-slate-100 w-full text-neutral-600 text-center text-xs py-3">
                     شركة المركبة الهجينة
                     <span class="text-slate-300 px-2">|</span>
-                    v-h@v-h.com
+                    {{ $settings->email }}
                     <span class="text-slate-300 px-2">|</span>
-                    0582000406
+                    {{ $settings->phone_number }}
                 </footer>
             </div>
 

@@ -20,6 +20,11 @@ class GeneralSettingController extends Controller
 
         $settings->update([
             'tax' => $request->input('tax', 15), // Default to 15 if not provided
+            'tax_number' => $request->input('tax_number'), // الرقم الضريبي
+            'location_text' => $request->input('location_text'),
+            'location_link' => $request->input('location_link'),
+            'phone_number' => $request->input('phone_number'),
+            'email' => $request->input('email'),
             'show_multi_service_section' => $request->has('show_multi_service_section'),
             'show_single_service_section' => $request->has('show_single_service_section'),
             'show_statistics_section' => $request->has('show_statistics_section'),
@@ -27,6 +32,13 @@ class GeneralSettingController extends Controller
             'show_client_testimonials_section' => $request->has('show_client_testimonials_section'),
             'show_review_form_section' => $request->has('show_review_form_section'),
             'show_team_section' => $request->has('show_team_section'),
+            // Social media links
+            'whatsapp_link' => $request->input('whatsapp_link'),
+            'snapchat_link' => $request->input('snapchat_link'),
+            'tiktok_link' => $request->input('tiktok_link'),
+            'instagram_link' => $request->input('instagram_link'),
+            'youtube_link' => $request->input('youtube_link'),
+            'facebook_link' => $request->input('facebook_link'),
         ]);
 
         return redirect()->back()->with('success', 'تم تحديث الإعدادات بنجاح');

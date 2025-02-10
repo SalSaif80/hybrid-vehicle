@@ -27,7 +27,7 @@
     <div class="main-content app-content">
         @include('dashboard.layouts.main-header')
         <!-- container -->
-        <div class="container-fluid">
+        <div class="">
             @yield('page-header')
             @yield('content')
             @include('dashboard.layouts.sidebar-right')
