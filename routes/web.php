@@ -12,11 +12,14 @@ use App\Http\Controllers\FactController;
 use App\Http\Controllers\GeneralSettingController;
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\WorkingHourController;
-// use App\Models\SocialMedia;
+use App\Http\Controllers\MediaController;
+
 use App\Models\CustomerOpinion;
+use App\Models\Media;
 
 Route::get('/', function () {
-    return view('website.index');
+    $media = Media::latest()->get();
+    return view('website.index', compact('media'));
 })->name('home.page');
 
 // website pages
@@ -105,6 +108,10 @@ Route::middleware('auth')
         Route::get('/working-hour/{id}/edit', [WorkingHourController::class, 'edit'])->name('edit.working-hour');
         Route::put('/working-hour/{id}', [WorkingHourController::class, 'update'])->name('update.working-hour');
         Route::delete('/working-hour/{id}', [WorkingHourController::class, 'destroy'])->name('destroy.working-hour');
+
+        Route::get('/media', [MediaController::class, 'dashboardIndex'])->name('dashboard.media');
+        Route::post('/media', [MediaController::class, 'store'])->name('media.store');
+        Route::delete('/media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
     });
 
 require __DIR__ . '/auth.php';

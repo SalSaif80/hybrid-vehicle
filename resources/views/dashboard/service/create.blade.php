@@ -18,8 +18,7 @@
                     </div>
                     <div class="form-group">
                         <label for="price">سعر الخدمة</label>
-                        <input type="number" name="price" id="price" class="form-control" step="0.01"
-                            required>
+                        <input type="number" name="price" id="price" class="form-control" step="0.01">
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">إغلاق</button>

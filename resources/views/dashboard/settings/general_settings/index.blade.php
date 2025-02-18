@@ -184,8 +184,23 @@
                     </div>
 
 
-                    <label for="tax" class="form-label">إظهار أو إخفاء أقسام:</label>
+                    <label for="tax" class="form-label">إظهار الأسعار في:</label>
+                    <!-- Checkbox Sections -->
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="single-service-show" name="show_price_single_service_section"
+                            {{ $settings->show_price_single_service_section ? 'checked' : '' }} />
+                        <span class="custom-checkbox"></span>
+                        <label for="single-service-show">الخدمات المفردة</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="multi-service-show" name="show_price_multi_service_section"
+                            {{ $settings->show_price_multi_service_section ? 'checked' : '' }} />
+                        <span class="custom-checkbox"></span>
+                        <label for="multi-service-show">الخدمات المتعددة</label>
+                    </div>
 
+
+                    <label for="tax" class="form-label">إظهار أو إخفاء أقسام:</label>
                     <!-- Checkbox Sections -->
                     <div class="checkbox-group">
                         <input type="checkbox" id="multi-service-section" name="show_multi_service_section"

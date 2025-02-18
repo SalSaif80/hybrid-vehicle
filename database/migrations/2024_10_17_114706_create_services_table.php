@@ -10,8 +10,8 @@ class CreateServicesTable extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
-            $table->string('service_name'); 
-            $table->decimal('price', 8, 2); 
+            $table->string('service_name')->nullable();
+            $table->string('price')->nullable();
             $table->timestamps();
         });
     }

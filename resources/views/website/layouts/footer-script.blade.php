@@ -29,6 +29,21 @@
 <!-- Select2 JS -->
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-beta.1/dist/js/select2.min.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@4.0.31/dist/fancybox.umd.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        if (typeof Fancybox !== "undefined") {
+            Fancybox.bind("[data-fancybox]", {});
+        } else {
+            console.error("Fancybox لم يتم تحميله بشكل صحيح.");
+        }
+    });
+</script>
+
+
+
+
 <script>
     function toggleMenuIcon(button) {
         button.classList.toggle('active');

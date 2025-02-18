@@ -23,7 +23,7 @@
                     <div class="form-group">
                         <label for="edit_price">سعر الخدمة</label>
                         <input type="number" name="price" class="form-control" value="{{ $service->price }}"
-                            step="0.01" required>
+                            step="0.01">
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">إغلاق</button>

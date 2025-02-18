@@ -14,9 +14,9 @@ class DatabaseSeeder extends Seeder
     {
         // \App\Models\User::factory(10)->create();
         $this->call([
-            // CarSeeder::class,
+            //CarSeeder::class,
             UserSeeder::class,
-            //     ServicesTableSeeder::class,
+            ServicesTableSeeder::class,
             FactSeeder::class,
             GeneralSettingSeeder::class,
         ]);

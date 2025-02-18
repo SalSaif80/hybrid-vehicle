@@ -95,6 +95,23 @@
             </li>
 
             <li class="slide">
+                <a class="side-menu__item" href={{ route('dashboard.media') }}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"
+                        stroke-linejoin="round"
+                        class="icon icon-tabler icons-tabler-outline icon-tabler-device-tv-old">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path d="M3 7m0 2a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2z" />
+                        <path d="M16 3l-4 4l-4 -4" />
+                        <path d="M15 7v13" />
+                        <path d="M18 15v.01" />
+                        <path d="M18 12v.01" />
+                    </svg>
+
+                    <span class="side-menu__label"> &nbsp; <b>الصور والفيديوهات</b></span></a>
+            </li>
+
+            <li class="slide">
                 <a class="side-menu__item" href={{ route('facts.index') }}>
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="1.2rem" height="1.2rem" viewBox="0 0 26 26">

@@ -22,7 +22,7 @@
                                 </p>
                             </div>
                         @endif
-                        
+
 
                         @if ($settings->phone_number)
                             <!-- Phone Number Section -->
@@ -50,40 +50,50 @@
             </div>
             <div class="col-md-6">
                 <div class="wow fadeInUp" data-wow-delay="0.2s">
-                    <h1 class="mb-4">اكتب رسالتك</h1>
-                    <form>
+                    <h1 class="mb-4">أرسل رسالتك عبر واتساب</h1>
+                    <form onsubmit="sendWhatsApp(event)">
                         <div class="row g-3">
-                            <div class="col-md-6">
+                            <div class="col-12">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" id="name" placeholder="اسمك">
+                                    <input type="text" class="form-control" id="name" placeholder="اسمك"
+                                        required>
                                     <label for="name">اسمك</label>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-floating">
-                                    <input type="email" class="form-control" id="email"
-                                        placeholder="بريدك الإلكتروني">
-                                    <label for="email">بريدك الإلكتروني</label>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <input type="text" class="form-control" id="subject" placeholder="الموضوع">
+                                    <input type="text" class="form-control" id="subject" placeholder="الموضوع"
+                                        required>
                                     <label for="subject">الموضوع</label>
                                 </div>
                             </div>
                             <div class="col-12">
                                 <div class="form-floating">
-                                    <textarea class="form-control" placeholder="اترك رسالة هنا" id="message" style="height: 100px"></textarea>
+                                    <textarea class="form-control" placeholder="اترك رسالة هنا" id="message" style="height: 100px" required></textarea>
                                     <label for="message">رسالتك</label>
                                 </div>
                             </div>
                             <div class="col-12">
-                                <button class="btn btn-primary w-100 py-3" type="submit">إرسال الرسالة</button>
+                                <button class="btn btn-primary w-100 py-3" type="submit">إرسال عبر واتساب</button>
                             </div>
                         </div>
                     </form>
                 </div>
+
+                <script>
+                    function sendWhatsApp(event) {
+                        event.preventDefault();
+                        let name = document.getElementById("name").value;
+                        let subject = document.getElementById("subject").value;
+                        let message = document.getElementById("message").value;
+                        let phoneNumber = {{ $settings->phone_number }};
+
+                        let whatsappMessage = `الاسم: ${name}%0Aالموضوع: ${subject}%0Aالرسالة: ${message}`;
+                        let whatsappURL = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
+
+                        window.open(whatsappURL, "_blank");
+                    }
+                </script>
             </div>
         </div>
     </div>

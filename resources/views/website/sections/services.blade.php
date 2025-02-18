@@ -62,41 +62,57 @@
                             <p>{{ $group->description }}</p>
                         </div>
                         <div class="card-body">
-                            <h5>الخدمات المتضمنة</h5>
-                            <ul class="list-group mb-3">
-                                @foreach ($group->services as $service)
-                                    <li class="list-group-item d-flex justify-content-between align-items-center">
-                                        {{ $service->service_name }}
-                                        <span class="badge badge-pill"
-                                            style="background: rgba(36, 94, 0, 0.615);">{{ number_format($service->price, 2) }}
-                                            ريال</span>
-                                    </li>
-                                @endforeach
-                            </ul>
+                            @if ($group->services->isNotEmpty())
+                                <h5>الخدمات المتضمنة</h5>
+                                <ul class="list-group mb-3">
+                                    @foreach ($group->services as $service)
+                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                            {{ $service->service_name }}
+                                            @if ($settings->show_price_single_service_section)
+                                                <span class="badge badge-pill"
+                                                    style="background: rgba(36, 94, 0, 0.615);">
+                                                    {{ number_format($service->price, 2) }} ريال
+                                                </span>
+                                            @endif
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            @endif
 
-                            <h5>التفاصيل المالية</h5>
-                            <ul class="list-group mb-3">
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <strong>المجموع قبل الخصم:</strong>
-                                    <span>{{ number_format($group->total_befor_discount, 2) }} ريال</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <strong>قيمة الخصم:</strong>
-                                    <span>{{ $group->discount_value }} ريال</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <strong>المجموع بعد الخصم:</strong>
-                                    <span>{{ number_format($group->total_after_discount, 2) }} ريال</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <strong>الضريبة:</strong>
-                                    <span>{{ $group->tax_rate }}%</span>
-                                </li>
-                                <li class="list-group-item d-flex justify-content-between align-items-center">
-                                    <strong>المجموع النهائي:</strong>
-                                    <span>{{ number_format($group->total_with_tax, 2) }} ريال</span>
-                                </li>
-                            </ul>
+                            @if ($settings->show_price_multi_service_section)
+                                <h5>التفاصيل المالية</h5>
+                                <ul class="list-group mb-3">
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <strong>المجموع قبل الخصم:</strong>
+                                        <span>{{ number_format($group->total_befor_discount, 2) }} ريال</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <strong>قيمة الخصم:</strong>
+                                        <span>{{ $group->discount_value }} ريال</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <strong>المجموع بعد الخصم:</strong>
+                                        <span>{{ number_format($group->total_after_discount, 2) }} ريال</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <strong>الضريبة:</strong>
+                                        <span>{{ $group->tax_rate }}%</span>
+                                    </li>
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        <strong>المجموع النهائي:</strong>
+                                        <span>{{ number_format($group->total_with_tax, 2) }} ريال</span>
+                                    </li>
+                                </ul>
+                            @endif
+                            <button class="btn btn-success w-100"
+                                onclick='shareWhatsApp(event, 
+                                @json($group->name), 
+                                @json($group->description), 
+                                @json($group->services->pluck('service_name')), 
+                                @json($settings->show_price_multi_service_section ? $group->total_with_tax . ' ريال' : null))'>
+                                مشاركة عبر واتساب
+                            </button>
+
                         </div>
                     </div>
                 </div>
@@ -104,6 +120,28 @@
                 <h1 class="text-center">لا يوجد خدمات متعددة حاليا</h1>
             @endforelse
         </div>
+
+        <script>
+            function shareWhatsApp(event, name, description, services, total) {
+                event.preventDefault();
+                let websiteUrl = window.location.href;
+
+                // توليد قائمة الخدمات المندرجة
+                let serviceList = services.map(service => `- ${service}`).join('%0A');
+
+                let message = `الخدمة: ${name}%0Aالوصف: ${description}%0Aالخدمات المندرجة:%0A${serviceList}`;
+
+                if (total !== null) {
+                    message += `%0Aالمجموع النهائي: ${total}`;
+                }
+
+                message += `%0Aللمزيد من التفاصيل، قم بزيارة: ${websiteUrl}`;
+
+                let url = `https://wa.me/?text=${message}`;
+                window.open(url, "_blank");
+            }
+        </script>
+
     </div>
 @endif
 
@@ -141,10 +179,12 @@
                     <div class="card shadow h-100 text-center">
                         <div class="card-body">
                             <h5 class="card-title my-3">{{ $service->service_name }}</h5>
-                            <p class="card-text">سعر الخدمة: <strong class="px-1"
-                                    style="background: rgba(36, 94, 0, 0.615); color:white;">{{ number_format($service->price, 2) }}
-                                    ريال</strong>
-                            </p>
+                            @if ($settings->show_price_single_service_section)
+                                <p class="card-text">سعر الخدمة: <strong class="px-1"
+                                        style="background: rgba(36, 94, 0, 0.615); color:white;">{{ number_format($service->price, 2) }}
+                                        ريال</strong>
+                                </p>
+                            @endif
                         </div>
                     </div>
                 </div>

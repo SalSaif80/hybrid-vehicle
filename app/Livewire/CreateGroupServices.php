@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Livewire;
+
 use App\Models\Service;
 use App\Models\Group;
 use App\Models\GroupService;
@@ -32,6 +33,11 @@ class CreateGroupServices extends Component
         $this->tax_rate = GeneralSetting::first()->tax;
         $this->services = Service::all();
         $this->groups = Group::with('services')->get(); // Assuming 'services' is the correct relationship name
+    }
+
+    public function fetchGroups()
+    {
+        $this->groups = Group::with('services')->get(); // Fetch all groups with services
     }
 
     public function updatedSelectedServiceIds()
@@ -74,6 +80,7 @@ class CreateGroupServices extends Component
 
     public function returnToIndex()
     {
+        $this->fetchGroups();
         $this->is_index_page = true;
         $this->is_edit_page = false;
     }
@@ -104,7 +111,7 @@ class CreateGroupServices extends Component
         $this->validate([
             'name' => 'required|string',
             'description' => 'nullable|string',
-            'selected_service_ids' => 'required|array',
+            'selected_service_ids' => 'nullable|array', // جعل اختيار الخدمات اختياريًا
             'discount_value' => 'nullable|numeric|min:0',
             'tax_rate' => 'nullable|numeric|min:0',
         ]);
@@ -120,16 +127,18 @@ class CreateGroupServices extends Component
             'total_with_tax' => $this->total_with_tax,
         ]);
 
-        // Attach selected services to the group
-        foreach ($this->selected_service_ids as $service_id) {
-            GroupService::create([
-                'service_id' => $service_id,
-                'group_id' => $group->id,
-            ]);
+        // Attach selected services to the group if any
+        if (!empty($this->selected_service_ids)) {
+            foreach ($this->selected_service_ids as $service_id) {
+                GroupService::create([
+                    'service_id' => $service_id,
+                    'group_id' => $group->id,
+                ]);
+            }
         }
 
         $this->resetFields();
-
+        $this->returnToIndex();
         session()->flash('message', 'تم إنشاء الخدمات المتعددة بنجاح!');
     }
 
@@ -182,6 +191,7 @@ class CreateGroupServices extends Component
 
         // Reset fields and flash a success message
         $this->resetFields();
+        $this->returnToIndex();
         session()->flash('message', 'تم تحديث الخدمات المتعددة بنجاح!');
     }
 
@@ -204,7 +214,6 @@ class CreateGroupServices extends Component
             'is_edit_page' => $this->is_edit_page,
             'services' => $this->services,
             'groups' => $this->groups,
-            
         ]);
     }
 }

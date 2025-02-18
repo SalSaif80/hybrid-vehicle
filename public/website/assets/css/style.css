@@ -1,14 +1,22 @@
 /********** Template CSS **********/
 :root {
     --primary: #84bf3a;
-    --secondary: #0B2154;
-    --light: #F2F2F2;
+    --secondary: #0b2154;
+    --light: #f2f2f2;
     --dark: #111111;
 }
 
-
-a,button,p,span,small,input,select,textarea,label,li{
-    font-family: 'Cairo', Courier, monospace !important;
+a,
+button,
+p,
+span,
+small,
+input,
+select,
+textarea,
+label,
+li {
+    font-family: "Cairo", Courier, monospace !important;
 }
 
 .fw-medium {
@@ -37,14 +45,13 @@ a,button,p,span,small,input,select,textarea,label,li{
     transition: opacity 0.5s ease; /* Smooth fade-in/out transition */
     border-radius: 0px 0px 60px 60px;
     overflow: hidden;
-
 }
 
- /* Custom style for the X icon */
- .navbar-toggler.active .navbar-toggler-icon {
-    background-image: url('data:image/svg+xml;charset=utf8,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 30 30%22%3E%3Cpath stroke%3D%22rgba%280%2C 0%2C 0%2C 0.5%29%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 d%3D%22M4 4 L26 26 M26 4 L4 26%22 /%3E%3C/svg%3E');
+/* Custom style for the X icon */
+.navbar-toggler.active .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns%3D%22http://www.w3.org/2000/svg%22 viewBox%3D%220 0 30 30%22%3E%3Cpath stroke%3D%22rgba%280%2C 0%2C 0%2C 0.5%29%22 stroke-width%3D%222%22 stroke-linecap%3D%22round%22 d%3D%22M4 4 L26 26 M26 4 L4 26%22 /%3E%3C/svg%3E");
 }
-.navbar-light .navbar-toggler{
+.navbar-light .navbar-toggler {
     border: none;
 }
 
@@ -63,32 +70,30 @@ a,button,p,span,small,input,select,textarea,label,li{
     box-shadow: none;
 }
 
-
 /*** Spinner ***/
 #spinner {
     opacity: 0;
     visibility: hidden;
-    transition: opacity .5s ease-out, visibility 0s linear .5s;
+    transition: opacity 0.5s ease-out, visibility 0s linear 0.5s;
     z-index: 99999;
 }
 
 #spinner.show {
-    transition: opacity .5s ease-out, visibility 0s linear 0s;
+    transition: opacity 0.5s ease-out, visibility 0s linear 0s;
     visibility: visible;
     opacity: 1;
 }
-
 
 /*** Button ***/
 .btn {
     font-weight: 500;
     text-transform: uppercase;
-    transition: .5s;
+    transition: 0.5s;
 }
 
 .btn.btn-primary,
 .btn.btn-secondary {
-    color: #FFFFFF;
+    color: #ffffff;
 }
 
 .btn-square {
@@ -117,13 +122,10 @@ a,button,p,span,small,input,select,textarea,label,li{
     border-radius: 2px;
 }
 
-
-
-
 .navbar-light .navbar-nav .nav-link {
     margin-right: 30px;
     padding: 25px 0;
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 15px;
     text-transform: uppercase;
     outline: none;
@@ -135,13 +137,13 @@ a,button,p,span,small,input,select,textarea,label,li{
 }
 
 @media (max-width: 991.98px) {
-    .navbar-light .navbar-nav .nav-link  {
+    .navbar-light .navbar-nav .nav-link {
         margin-right: 0;
         padding: 10px 0;
     }
 
     .navbar-light .navbar-nav {
-        border-top: 1px solid #EEEEEE;
+        border-top: 1px solid #eeeeee;
     }
 }
 
@@ -157,7 +159,7 @@ a,button,p,span,small,input,select,textarea,label,li{
 
 .navbar-light.sticky-top {
     top: -100px;
-    transition: .5s;
+    transition: 0.5s;
 }
 
 @media (min-width: 992px) {
@@ -168,17 +170,16 @@ a,button,p,span,small,input,select,textarea,label,li{
         top: 150%;
         opacity: 0;
         visibility: hidden;
-        transition: .5s;
+        transition: 0.5s;
     }
 
     .navbar .nav-item:hover .dropdown-menu {
         top: 100%;
         visibility: visible;
-        transition: .5s;
+        transition: 0.5s;
         opacity: 1;
     }
 }
-
 
 /*** Header ***/
 .carousel-caption {
@@ -186,9 +187,8 @@ a,button,p,span,small,input,select,textarea,label,li{
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, .7);
+    background: rgba(0, 0, 0, 0.7);
     z-index: 1;
-    
 }
 
 .carousel-control-prev,
@@ -215,7 +215,6 @@ a,button,p,span,small,input,select,textarea,label,li{
 }
 
 @media (max-width: 768px) {
-    
 }
 
 .page-header {
@@ -225,28 +224,26 @@ a,button,p,span,small,input,select,textarea,label,li{
 }
 
 .page-header-inner {
-    background: rgba(0, 0, 0, .7);
+    background: rgba(0, 0, 0, 0.7);
 }
 
 .breadcrumb-item + .breadcrumb-item::before {
     color: var(--light);
 }
 
-
-
 /*** Facts ***/
 .fact {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, .7)), url("/website/assets/img/hyprid_car_photo.jpg");
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url("/website/assets/img/hyprid_car_photo.jpg");
     background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
 }
 
-
 /*** Service ***/
 .service .nav .nav-link {
     background: var(--light);
-    transition: .5s;
+    transition: 0.5s;
 }
 
 .service .nav .nav-link.active {
@@ -254,13 +251,13 @@ a,button,p,span,small,input,select,textarea,label,li{
 }
 
 .service .nav .nav-link.active h4 {
-    color: #FFFFFF !important;
+    color: #ffffff !important;
 }
-
 
 /*** Booking ***/
 .booking {
-    background: linear-gradient(rgba(0, 0, 0, .7), rgba(0, 0, 0, .7)), url(../img/hyprid_car_photo.jpg) center center no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+        url(../img/hyprid_car_photo.jpg) center center no-repeat;
     background-size: cover;
 }
 
@@ -290,7 +287,6 @@ a,button,p,span,small,input,select,textarea,label,li{
     border-bottom-color: var(--primary);
 }
 
-
 /*** Team ***/
 .team-item .team-overlay {
     display: flex;
@@ -298,7 +294,7 @@ a,button,p,span,small,input,select,textarea,label,li{
     justify-content: center;
     background: var(--primary);
     transform: scale(0);
-    transition: .5s;
+    transition: 0.5s;
 }
 
 .team-item:hover .team-overlay {
@@ -307,19 +303,18 @@ a,button,p,span,small,input,select,textarea,label,li{
 
 .team-item .team-overlay .btn {
     color: var(--primary);
-    background: #FFFFFF;
+    background: #ffffff;
 }
 
 .team-item .team-overlay .btn:hover {
-    color: #FFFFFF;
-    background: var(--secondary)
+    color: #ffffff;
+    background: var(--secondary);
 }
-
 
 /*** Testimonial ***/
 .testimonial-carousel .owl-item .testimonial-text,
 .testimonial-carousel .owl-item.center .testimonial-text * {
-    transition: .5s;
+    transition: 0.5s;
 }
 
 .testimonial-carousel .owl-item.center .testimonial-text {
@@ -327,7 +322,7 @@ a,button,p,span,small,input,select,textarea,label,li{
 }
 
 .testimonial-carousel .owl-item.center .testimonial-text * {
-    color: #FFFFFF !important;
+    color: #ffffff !important;
 }
 
 .testimonial-carousel .owl-dots {
@@ -343,8 +338,8 @@ a,button,p,span,small,input,select,textarea,label,li{
     margin: 0 5px;
     width: 15px;
     height: 15px;
-    border: 1px solid #CCCCCC;
-    transition: .5s;
+    border: 1px solid #cccccc;
+    transition: 0.5s;
     border-radius: 50%;
 }
 
@@ -353,10 +348,10 @@ a,button,p,span,small,input,select,textarea,label,li{
     border-color: var(--primary);
 }
 
-
 /*** Footer ***/
 .footer {
-    background: linear-gradient(rgba(0, 0, 0, .9), rgba(0, 0, 0, .9)), url(../img/logo.jpeg) center center no-repeat;
+    background: linear-gradient(rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.9)),
+        url(../img/logo.jpeg) center center no-repeat;
     background-size: cover;
 }
 
@@ -368,9 +363,9 @@ a,button,p,span,small,input,select,textarea,label,li{
     align-items: center;
     justify-content: center;
     color: var(--light);
-    border: 1px solid #FFFFFF;
+    border: 1px solid #ffffff;
     border-radius: 35px;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .footer .btn.btn-social:hover {
@@ -382,11 +377,11 @@ a,button,p,span,small,input,select,textarea,label,li{
     margin-bottom: 5px;
     padding: 0;
     text-align: left;
-    color: #FFFFFF;
+    color: #ffffff;
     font-size: 15px;
     font-weight: normal;
     text-transform: capitalize;
-    transition: .3s;
+    transition: 0.3s;
 }
 
 .footer .btn.btn-link::before {
@@ -405,7 +400,7 @@ a,button,p,span,small,input,select,textarea,label,li{
 .footer .copyright {
     padding: 25px 0;
     font-size: 15px;
-    border-top: 1px solid rgba(256, 256, 256, .1);
+    border-top: 1px solid rgba(256, 256, 256, 0.1);
 }
 
 .footer .copyright a {
@@ -415,11 +410,31 @@ a,button,p,span,small,input,select,textarea,label,li{
 .footer .footer-menu a {
     margin-right: 15px;
     padding-right: 15px;
-    border-right: 1px solid rgba(255, 255, 255, .3);
+    border-right: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .footer .footer-menu a:last-child {
     margin-right: 0;
     padding-right: 0;
     border-right: none;
+}
+/* ============= */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.gallery-item img,
+.gallery-item video {
+    width: 100%;
+    height: 250px; /* ضبط الطول */
+    object-fit: cover; /* تقطيع الصورة أو الفيديو للحفاظ على التناسب */
+    border-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.gallery-item:hover img,
+.gallery-item:hover video {
+    transform: scale(1.05);
 }

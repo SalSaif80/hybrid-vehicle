@@ -76,7 +76,7 @@
                             </td>
                             <td class="w-1/2 align-top text-right">
                                 <div class="text-sm text-neutral-600">
-                                    <p class="font-bold">الرياض- مخرج 10</p>
+                                    <p class="font-bold">{{ $settings->location_text }}</p>
                                     <p style="margin: 5px 0px ">الرقم الضريبي: {{ $settings->tax_number }}</p>
                                     <p style="margin: 5px 0px ">البائع: {{ Auth::user()->name }}</p>
                                     <p style="margin: 5px 0px ">للتواصل: {{ $settings->phone_number }} -
@@ -88,7 +88,7 @@
                 </table>
             </div>
 
-            <div class="px-14 py-6 text-sm">
+            {{-- <div class="px-14 py-6 text-sm">
                 <table class="w-full border-collapse border-spacing-0">
                     <tbody>
                         <tr>
@@ -105,7 +105,35 @@
                         </tr>
                     </tbody>
                 </table>
+            </div> --}}
+
+            <div class="px-14 py-6 text-sm">
+                <table class="w-full border-collapse border-spacing-0">
+                    <tbody>
+                        <tr>
+                            <td class="w-1/2 align-top">
+                                <div class="text-sm text-neutral-600">
+                                    <p class="font-bold">معلومات السيارة</p>
+                                    <p>اسم السيارة: <span class="font-bold">{{ $invoice->car->car_name }}</span></p>
+                                    <p>رقم اللوحة: <span class="font-bold">{{ $invoice->car->license_plate }}</span>
+                                    </p>
+                                    <p>الموديل: <span class="font-bold">{{ $invoice->car->model_year }}</span></p>
+                                    <p>نوع الوقود: <span class="font-bold">{{ $invoice->car->car_type }}</span></p>
+                                </div>
+                            </td>
+                            <td class="w-1/2 align-top text-right">
+                                <div class="text-sm text-neutral-600">
+                                    <p class="font-bold">بيانات العميل</p>
+                                    <p>اسم المالك: <span class="font-bold">{{ $invoice->car->owner_name }}</span></p>
+                                    <p>رقم الهاتف: <span class="font-bold">{{ $invoice->car->phone_number }}</span></p>
+                                    <p>البريد الإلكتروني: <span class="font-bold">{{ $invoice->car->email }}</span></p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+
 
             <div class="px-14 py-10 text-sm text-neutral-700">
                 <table class="w-full border-collapse border-spacing-0" dir="rtl">

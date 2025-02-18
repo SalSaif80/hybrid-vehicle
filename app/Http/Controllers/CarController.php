@@ -44,8 +44,8 @@ class CarController extends Controller
             'total_price' => 'required|string',
             'discount' => 'nullable|string',
             'tax' => 'required|string',
-            'services' => 'required|array',
-            'services.*' => 'required|string',
+            'services' => 'nullable|array',
+            'services.*' => 'nullable|string',
         ]);
 
         try {
@@ -62,8 +62,11 @@ class CarController extends Controller
                 'invoice_date' => $invoiceDate,
             ]);
 
-            $serviceIds = array_keys($request->services);
-            $car->services()->attach($serviceIds);
+            if (!empty($request->services)) {
+                $serviceIds = array_keys($request->services);
+                $car->services()->attach($serviceIds);
+            }
+
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();

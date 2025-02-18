@@ -25,6 +25,8 @@ class GeneralSettingController extends Controller
             'location_link' => $request->input('location_link'),
             'phone_number' => $request->input('phone_number'),
             'email' => $request->input('email'),
+            'show_price_single_service_section' => $request->has('show_price_single_service_section'),
+            'show_price_multi_service_section' => $request->has('show_price_multi_service_section'),
             'show_multi_service_section' => $request->has('show_multi_service_section'),
             'show_single_service_section' => $request->has('show_single_service_section'),
             'show_statistics_section' => $request->has('show_statistics_section'),

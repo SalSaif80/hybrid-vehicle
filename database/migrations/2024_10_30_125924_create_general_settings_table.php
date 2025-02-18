@@ -24,6 +24,8 @@ return new class extends Migration {
             $table->string('instagram_link')->nullable()->default('https://www.instagram.com/hybrid.vehicle/');
             $table->string('youtube_link')->nullable()->default('https://www.youtube.com/@ev_carhybird9545');
             $table->string('facebook_link')->nullable()->default('https://www.facebook.com/profile.php?id=61550248868491');
+            $table->boolean('show_price_multi_service_section')->default(false);
+            $table->boolean('show_price_single_service_section')->default(false);
             $table->boolean('show_multi_service_section')->default(false);
             $table->boolean('show_single_service_section')->default(false);
             $table->boolean('show_statistics_section')->default(false);

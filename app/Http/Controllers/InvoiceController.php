@@ -20,8 +20,8 @@ class InvoiceController extends Controller
     public function print($id)
     {
         $services = Car::with('services')->findOrFail($id);
-
         $invoice = Invoice::with('car')->findOrFail($id);
+
         $settings = GeneralSetting::first(['tax', 'tax_number', 'phone_number', 'email']);
         // return $settings;
         return view('dashboard.invoices.print', compact('invoice', 'services'));
