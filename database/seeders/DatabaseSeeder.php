@@ -16,8 +16,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             //CarSeeder::class,
             UserSeeder::class,
-            ServicesTableSeeder::class,
-            FactSeeder::class,
+            // ServicesTableSeeder::class,
+            // FactSeeder::class,
             GeneralSettingSeeder::class,
         ]);
 

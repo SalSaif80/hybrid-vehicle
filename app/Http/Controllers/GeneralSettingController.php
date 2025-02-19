@@ -29,6 +29,7 @@ class GeneralSettingController extends Controller
             'show_price_multi_service_section' => $request->has('show_price_multi_service_section'),
             'show_multi_service_section' => $request->has('show_multi_service_section'),
             'show_single_service_section' => $request->has('show_single_service_section'),
+            'show_media_section' => $request->has('show_media_section'),
             'show_statistics_section' => $request->has('show_statistics_section'),
             'show_about_section' => $request->has('show_about_section'),
             'show_client_testimonials_section' => $request->has('show_client_testimonials_section'),

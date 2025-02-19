@@ -217,6 +217,13 @@
                     </div>
 
                     <div class="checkbox-group">
+                        <input type="checkbox" id="media-section" name="show_media_section"
+                            {{ $settings->show_media_section ? 'checked' : '' }} />
+                        <span class="custom-checkbox"></span>
+                        <label for="media-section">إظهار قسم أعمالنا (الصور والفيديوهات)</label>
+                    </div>
+
+                    <div class="checkbox-group">
                         <input type="checkbox" id="statistics-section" name="show_statistics_section"
                             {{ $settings->show_statistics_section ? 'checked' : '' }} />
                         <span class="custom-checkbox"></span>

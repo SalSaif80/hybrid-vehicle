@@ -17,7 +17,7 @@
 
         <div class="col-xl-12">
             <h2>إدارة الصور والفيديوهات</h2>
-
+            
             <!-- Button to open the modal -->
             <button type="button" class="btn btn-outline-primary mb-3" data-toggle="modal" data-target="#addMediaModal">
                 إضافة وسائط
@@ -32,26 +32,22 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <h3>الوسائط:</h3>
-                    <div class="row">
+                    <h3 class="text-center mb-4">الوسائط:</h3>
+                    <div class="row g-4">
                         @foreach ($media as $item)
-                            <div class="col-md-3 col-sm-6 mb-3">
-                                <!-- أربعة أعمدة في الشاشات المتوسطة وعمودين في الشاشات الصغيرة -->
-                                <div class="card">
+                            <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+                                <!-- تصميم البطاقة -->
+                                <div class="card shadow-sm rounded border-0 overflow-hidden">
                                     @if (Str::endsWith($item->file_path, ['jpg', 'jpeg', 'png']))
-                                        <img src="{{ asset('storage/' . str_replace('public/', '', $item->file_path)) }}"
-                                            class="card-img-top" alt="Media Image">
+                                        <img src="{{ asset('storage/' . str_replace('public/', '', $item->file_path)) }}" class="card-img-top" alt="Media Image" style="object-fit: cover; height: 200px;">
                                     @elseif (Str::endsWith($item->file_path, ['mp4', 'mov', 'avi']))
-                                        <video class="card-img-top" controls>
-                                            <source
-                                                src="{{ asset('storage/' . str_replace('public/', '', $item->file_path)) }}"
-                                                type="video/mp4">
+                                        <video class="card-img-top" controls style="object-fit: cover; height: 200px;">
+                                            <source src="{{ asset('storage/' . str_replace('public/', '', $item->file_path)) }}" type="video/mp4">
                                             متصفحك لا يدعم تشغيل الفيديو.
                                         </video>
                                     @endif
                                     <div class="card-body text-center">
-                                        <button type="button" class="btn btn-danger btn-sm" data-toggle="modal"
-                                            data-target="#deleteMediaModal-{{ $item->id }}">
+                                        <button type="button" class="btn btn-danger btn-sm" data-toggle="modal" data-target="#deleteMediaModal-{{ $item->id }}">
                                             حذف
                                         </button>
                                     </div>
@@ -60,8 +56,8 @@
                             @include('dashboard.media.delete')
                         @endforeach
                     </div>
-
                 </div>
+                
             </div>
         </div>
     </div>
