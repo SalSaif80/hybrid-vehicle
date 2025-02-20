@@ -25,7 +25,10 @@ class MediaController extends Controller
             $paths = [];
             if ($request->hasFile('files')) {
                 foreach ($request->file('files') as $file) {
-                    $path = $file->store('public/media'); // Store in storage/app/public/media
+                    $fileName = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+                    $file->move(public_path('images'), $fileName); // Move to public/images/
+
+                    $path = 'images/' . $fileName; // Store relative path
                     $paths[] = $path;
 
                     // Store the file path in the database
@@ -36,25 +39,29 @@ class MediaController extends Controller
             return back()->with('success', 'تم رفع الملفات بنجاح');
         } catch (\Exception $e) {
             // Log the error message
-            Log::error('Error uploading media: ' . $e->getMessage());
+
 
             // Return with an error message to the user
             return back()->withErrors(['error' => 'حدث خطأ أثناء رفع الملفات.']);
         }
-
     }
 
     public function destroy(Media $media)
     {
         try {
-            // Delete the file from storage
-            Storage::delete($media->file_path); // Delete the file from storage
+            // Delete the file from public/images
+            $filePath = public_path($media->file_path);
+            if (file_exists($filePath)) {
+                unlink($filePath); // Delete the file from public/images
+            }
+
+
             $media->delete(); // Delete the media record from the database
 
             return back()->with('success', 'تم حذف الملف بنجاح!');
         } catch (\Exception $e) {
-            // Log the error message
-            Log::error('Error deleting media: ' . $e->getMessage());
+
+
 
             // Return with an error message to the user
             return back()->withErrors(['error' => 'حدث خطأ أثناء حذف الملف.']);
