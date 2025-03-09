@@ -23,4 +23,9 @@ class Service extends Model
     {
         return $this->belongsToMany(Group::class, 'group_services');
     }
+
+    public function visits()
+    {
+        return $this->belongsToMany(CarVisit::class, 'visit_services')->withPivot('price');
+    }
 }

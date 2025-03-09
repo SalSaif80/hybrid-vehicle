@@ -51,6 +51,12 @@
                                         class="btn bg-warning">تعديل</button>
                                     <button class="btn btn-danger"
                                         onclick="confirmDelete({{ $group->id }})">حذف</button>
+                                    <!-- زر تمكين/تعطيل -->
+                                    <button wire:click="toggleActive({{ $group->id }})"
+                                        class="btn {{ $group->is_active ? 'btn-success' : 'btn-secondary' }}">
+                                        {{ $group->is_active ? 'إخفاء الخدمة' : 'إظهار الخدمة' }}
+                                    </button>
+
                                 </td>
                             </tr>
                         @endforeach

@@ -9,12 +9,11 @@ class CustomerOpinion extends Model
 {
     use HasFactory;
 
-    protected $fillable = [
-        'username', 'job', 'experience', 'rating', 'is_enabled',
-    ];
+    protected $fillable = ['username', 'job', 'experience', 'rating', 'is_enabled', 'is_read'];
 
     protected $casts = [
         'is_enabled' => 'boolean',
+        'is_read' => 'boolean',
         'rating' => 'integer',
     ];
 }

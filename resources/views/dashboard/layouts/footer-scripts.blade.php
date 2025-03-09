@@ -26,32 +26,51 @@
 <!-- Eva-icons js -->
 <script src="{{ URL::asset('dashboard/assets/js/eva-icons.min.js') }}"></script>
 
-
 <script>
-    
     var forms = document.querySelectorAll('form');
-    
-    
-    
-    
+
+    // تخزين الرابط الأصلي للـ favicon
+    var originalFavicon = document.querySelector("link[rel*='icon']").href;
+
     forms.forEach(function(form) {
-        
-        
-        form.addEventListener('click', function(event) {
-            
-            if (event.target.tagName === 'BUTTON') {
-                setTimeout(function() {
-                    event.target.disabled = true;
-                    event.target.innerText = "جاري الإرسال..."; 
-                    
-                }, 0);
+        form.addEventListener('submit', function(event) {
+            // التأكد من صحة الحقول المطلوبة (required)
+            var allFieldsValid = true;
+
+            // البحث عن الحقول المطلوبة في النموذج
+            form.querySelectorAll('[required]').forEach(function(field) {
+                if (!field.value.trim()) {
+                    allFieldsValid = false; // إذا كان الحقل فارغًا، نضع valid إلى false
+                }
+            });
+
+            if (allFieldsValid) {
+                // إذا كانت الحقول جميعها صحيحة
+                form.querySelectorAll('button').forEach(function(button) {
+                    button.addEventListener('click', function(event) {
+                        // تغيير الـ favicon إلى رمز تحميل
+                        var loaderFavicon =
+                            "https://example.com/path/to/loader-icon.ico"; // ضع هنا رابط صورة تحميل
+                        document.querySelector("link[rel*='icon']").href =
+                            loaderFavicon;
+
+                        // تعطيل الزر وتغيير النص
+                        event.target.disabled = true;
+                        event.target.innerText = "جاري الإرسال...";
+                    });
+                });
+            } else {
+                // إذا كانت الحقول غير صحيحة، لا تعطيل الزر ولا تغيير النص
+                event.preventDefault(); // منع إرسال النموذج
             }
         });
     });
+
+    // استرجاع الـ favicon بعد إرسال النموذج أو بعد فترة معينة
+    window.addEventListener("beforeunload", function() {
+        document.querySelector("link[rel*='icon']").href = originalFavicon;
+    });
 </script>
-
-
-
 
 @yield('js')
 <!-- Sticky js -->

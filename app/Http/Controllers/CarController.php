@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Car;
+use App\Models\CarType;
 use App\Models\Service;
 use App\Models\Invoice;
 use App\Models\GeneralSetting;
@@ -13,120 +14,100 @@ use Illuminate\Support\Facades\DB;
 
 class CarController extends Controller
 {
-    // عرض كل السيارات
+    // عرض قائمة السيارات
     public function index()
     {
-        $cars = Car::all();
-        return view('dashboard.car.index', compact('cars'));
+        $cars = Car::with(['carType', 'visits.services'])
+            ->orderBy('id', 'desc')
+            ->get();
+        $services = Service::all();
+        $tax_rate = GeneralSetting::first()->tax;
+
+        return view('dashboard.car.index', compact('cars', 'services', 'tax_rate'));
     }
 
     // عرض صفحة إضافة سيارة جديدة
     public function create()
     {
-        $services = Service::all();
-        $tax_rate = GeneralSetting::first()->tax;
-
-        return view('dashboard.car.create', compact('services', 'tax_rate'));
+        $carTypes = CarType::all();
+        return view('dashboard.car.create', compact('carTypes'));
     }
 
     public function store(Request $request)
     {
         // dd($request);
-        // Validate the data
         $request->validate([
             'car_name' => 'required|string',
             'license_plate' => 'nullable|string',
             'model_year' => 'nullable|integer',
-            'car_type' => 'nullable|string',
+            'car_type_id' => 'required|exists:car_types,id',
             'owner_name' => 'required|string',
             'phone_number' => 'required|string',
             'email' => 'nullable|email',
-            'total_price' => 'required|string',
-            'discount' => 'nullable|string',
-            'tax' => 'required|string',
-            'services' => 'nullable|array',
-            'services.*' => 'nullable|string',
         ]);
 
+        DB::beginTransaction(); // بدء المعاملة
+
         try {
-            DB::beginTransaction();
-
-            $car = Car::create($request->only(['car_name', 'license_plate', 'model_year', 'car_type', 'owner_name', 'phone_number', 'email', 'total_price', 'discount', 'tax']));
-
-            $invoiceNumber = 'INV-' . date('YmdHis');
-            $invoiceDate = now()->toDateString();
-
-            $invoice = Invoice::create([
-                'car_id' => $car->id,
-                'invoice_number' => $invoiceNumber,
-                'invoice_date' => $invoiceDate,
+            $car = Car::create([
+                'car_name' => $request->car_name,
+                'license_plate' => $request->license_plate,
+                'model_year' => $request->model_year,
+                'car_type_id' => $request->car_type_id,
+                'owner_name' => $request->owner_name,
+                'phone_number' => $request->phone_number,
+                'email' => $request->email,
             ]);
 
-            if (!empty($request->services)) {
-                $serviceIds = array_keys($request->services);
-                $car->services()->attach($serviceIds);
-            }
-
-            DB::commit();
+            DB::commit(); // تأكيد العملية إذا نجحت
+            return redirect()->route('cars.index')->with('success', 'تمت إضافة السيارة بنجاح!');
         } catch (\Exception $e) {
-            DB::rollBack();
-
-            return response()->json(['error' => 'Failed to create car and invoice: ' . $e->getMessage()], 500);
+            DB::rollBack(); // التراجع عن التغييرات إذا حدث خطأ
+            return back()->with('error', 'حدث خطأ أثناء إضافة السيارة: ' . $e->getMessage());
         }
-
-        return redirect()->route('cars.index')->with('success', 'تم إضافة السيارة بنجاح');
     }
 
-    public function edit(Car $car)
+    public function edit($id)
     {
-        $allServices = Service::all();
-        $selectedServices = $car->services()->pluck('services.id')->toArray();
-        return view('dashboard.car.edit', compact('car', 'allServices', 'selectedServices'));
+        $car = Car::findOrFail($id); // البحث عن السيارة أو إرجاع خطأ 404
+        // return $car;
+        $carTypes = CarType::all(); // جلب جميع أنواع السيارات
+        return view('dashboard.car.edit', compact('car', 'carTypes'));
     }
 
     public function update(Request $request, $id)
     {
-        $car = Car::findOrFail($id);
-
-        $previousStatus = $car->status;
-
-        $validatedData = $request->validate([
-            'car_name' => 'required|string|max:255',
-            'license_plate' => 'nullable|string|max:255',
-            'model_year' => 'nullable|integer|between:1980,' . date('Y'),
-            'car_type' => 'nullable|string|in:ديزل,بنزين,هايبرد',
-            'owner_name' => 'required|string|max:255',
-            'phone_number' => 'required|string|max:20',
+        // return $request;
+        $request->validate([
+            'car_name' => 'required|string',
+            'license_plate' => 'nullable|string',
+            'model_year' => 'nullable|integer',
+            'car_type_id' => 'required|exists:car_types,id',
+            'owner_name' => 'required|string',
+            'phone_number' => 'required|string',
             'email' => 'nullable|email',
-            'status' => 'required|integer|in:0,1,2',
-            'total_price' => 'required|string',
-            'discount' => 'nullable|string',
-            'tax' => 'required|string',
-            'services' => 'nullable|array',
         ]);
 
-        $car->update($validatedData);
+        DB::beginTransaction();
 
-        if (!empty($validatedData['services'])) {
-            $car->services()->sync($validatedData['services']);
-        } else {
-            $car->services()->detach();
+        try {
+            $car = Car::findOrFail($id); // البحث عن السيارة أو إرجاع خطأ 404
+            $car->update([
+                'car_name' => $request->car_name,
+                'license_plate' => $request->license_plate,
+                'model_year' => $request->model_year,
+                'car_type_id' => $request->car_type_id,
+                'owner_name' => $request->owner_name,
+                'phone_number' => $request->phone_number,
+                'email' => $request->email,
+            ]);
+
+            DB::commit();
+            return redirect()->route('cars.index')->with('success', 'تم تعديل بيانات السيارة بنجاح!');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->with('error', 'حدث خطأ أثناء تحديث بيانات السيارة: ' . $e->getMessage());
         }
-
-        // Dispatch the job if the status has changed
-        if (!empty($validatedData['email']) && $validatedData['status'] !== $previousStatus) {
-            $messageContent = '';
-            if ($validatedData['status'] == 1) {
-                $messageContent = 'سيارتك جاهزة للاستلام';
-            } elseif ($validatedData['status'] == 2) {
-                $ratingLink = 'https://your-rating-link.com';
-                $messageContent = "تم استلام السيارة ونتمنى تقييم الورشة عبر هذا الرابط شاكرين: $ratingLink";
-            }
-
-            // SendCarStatusUpdateEmail::dispatch($validatedData['email'], $car, $messageContent);
-        }
-
-        return redirect()->route('cars.index')->with('success', 'تم تحديث السيارة بنجاح!');
     }
 
     // New function to send email
@@ -146,9 +127,11 @@ class CarController extends Controller
     }
 
     // حذف سيارة
-    public function destroy(Car $car)
+    public function destroy($id)
     {
+        $car = Car::findOrFail($id);
         $car->delete();
-        return redirect()->route('cars.index')->with('success', 'تم حذف السيارة');
+
+        return redirect()->route('cars.index')->with('success', 'تم حذف السيارة بنجاح');
     }
 }

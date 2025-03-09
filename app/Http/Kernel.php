@@ -36,8 +36,8 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
-            \App\Http\Middleware\TrackVisitors::class, // أضف هذا السطر
 
+            \App\Http\Middleware\SiteVisitorMiddleware::class, // أضف الميدل وير هنا
         ],
 
         'api' => [

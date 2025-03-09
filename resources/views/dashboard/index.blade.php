@@ -1,7 +1,5 @@
 @extends('dashboard.layouts.master')
 
-
-
 @section('css')
     <!--  Owl-carousel css-->
     <link href="{{ URL::asset('dashboard/assets/plugins/owl-carousel/owl.carousel.css') }}" rel="stylesheet" />
@@ -10,7 +8,7 @@
 @endsection
 @section('page-header')
     <!-- breadcrumb -->
-    <div class="breadcrumb-header justify-content-between">
+    <div class="px-4 breadcrumb-header justify-content-between">
         <div class="left-content">
             <div>
                 <h2 class="main-content-title tx-24 mg-b-1 mg-b-lg-1">مرحبا {{ Auth::user()->name }}</h2>
@@ -29,14 +27,13 @@
                 </div>
             </div>
 
-
         </div>
     </div>
     <!-- /breadcrumb -->
 @endsection
 @section('content')
     <!-- row -->
-    <div class="row row-sm">
+    <div class="px-4 row row-sm">
         <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
             <div class="card overflow-hidden sales-card bg-success-gradient">
                 <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
@@ -46,7 +43,7 @@
                     <div class="pb-0 mt-0">
                         <div class="d-flex">
                             <div class="">
-                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Service::count() }} خدمة
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Service::count() }}
                                 </h4>
 
                             </div>
@@ -54,20 +51,42 @@
                         </div>
                     </div>
                 </div>
-                <span id="compositeline" class="pt-1">5,9,5,6,4,12,18,14,10,15,12,5,8,5,12,5,12,10,16,12</span>
+
+            </div>
+        </div>
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-success-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد الخدمات المتعددة المفعلة</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">
+                                    {{ App\Models\Group::where('is_active', 1)->count() }}
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
         <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
             <div class="card overflow-hidden sales-card bg-danger-gradient">
                 <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
                     <div class="">
-                        <h6 class="mb-3 tx-12 text-white">عدد الخدمات المتعددة</h6>
+                        <h6 class="mb-3 tx-12 text-white">عدد الخدمات المتعددة المعطلة</h6>
                     </div>
                     <div class="pb-0 mt-0">
                         <div class="d-flex">
                             <div class="">
                                 <h4 class="tx-20 font-weight-bold mb-1 text-white">
-                                    <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Group::count() }} خدمة
+                                    <h4 class="tx-20 font-weight-bold mb-1 text-white">
+                                        {{ App\Models\Group::where('is_active', 0)->count() }}
                                     </h4>
                                 </h4>
 
@@ -76,9 +95,11 @@
                         </div>
                     </div>
                 </div>
-                <span id="compositeline2" class="pt-1">3,2,4,6,12,14,8,7,14,16,12,7,8,4,3,2,2,5,6,7</span>
+
             </div>
         </div>
+    </div>
+    <div class="px-4 row row-sm">
         <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
             <div class="card overflow-hidden sales-card bg-warning-gradient">
                 <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
@@ -88,43 +109,185 @@
                     <div class="pb-0 mt-0">
                         <div class="d-flex">
                             <div class="">
-                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Car::count() }} سيارة</h4>
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Car::count() }} </h4>
 
                             </div>
 
                         </div>
                     </div>
                 </div>
-                <span id="compositeline3" class="pt-1">5,10,5,20,22,12,15,18,20,15,8,12,22,5,10,12,22,15,16,10</span>
+
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-success-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد أنواع السيارات</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\CarType::count() }}
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="px-4 row row-sm">
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-primary-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد الزيارات على الورشة</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\CarVisit::count() }}
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-danger-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد الزيارات المكتملة</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">
+                                    <h4 class="tx-20 font-weight-bold mb-1 text-white">
+                                        {{ App\Models\CarVisit::where('status', 1)->count() }}
+                                    </h4>
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-warning-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد الزيارات التي قيد الإصلاح</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">
+                                    {{ App\Models\CarVisit::where('status', 0)->count() }}
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="px-4 row row-sm">
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-success-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد الموظفين</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Technician::count() }}
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-danger-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد الصور أو الفيديوهات</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">
+                                    <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Media::count() }}
+                                    </h4>
+                                </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
+            <div class="card overflow-hidden sales-card bg-warning-gradient">
+                <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
+                    <div class="">
+                        <h6 class="mb-3 tx-12 text-white">عدد البنوك</h6>
+                    </div>
+                    <div class="pb-0 mt-0">
+                        <div class="d-flex">
+                            <div class="">
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Bank::count() }} </h4>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
         <div class="col-xl-3 col-lg-6 col-md-6 col-xm-12">
             <div class="card overflow-hidden sales-card bg-primary-gradient">
                 <div class="pl-3 pt-3 pr-3 pb-2 pt-0">
                     <div class="">
-                        <h6 class="mb-3 tx-12 text-white">عدد آراء العملاء</h6>
+                        <h6 class="mb-3 tx-12 text-white">عدد الحسابات البنكية</h6>
                     </div>
                     <div class="pb-0 mt-0">
                         <div class="">
                             <div class="">
-                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\CustomerOpinion::count() }}
+                                <h4 class="tx-20 font-weight-bold mb-1 text-white">{{ App\Models\Account::count() }}
                                 </h4>
-                                <p class="mb-0 tx-12 text-white ">متوسط تقييم العملاء</p>
-                            </div>
-                            {{-- <br> --}}
-                            <div class="d-block">
 
-                                <div class="main-star">
-                                    @for ($i = 1; $i <= 5; $i++)
-                                        <i class="typcn typcn-star {{ $i <= round($averageRating) ? 'active' : '' }}"></i>
-                                    @endfor
-                                    <span class="text-light">({{ number_format($totalRatings) }})</span>
-                                </div>
                             </div>
+
                         </div>
                     </div>
                 </div>
-                <span id="compositeline4" class="pt-1">5,9,5,6,4,12,18,14,10,15,12,5,8,5,12,5,12,10,16,12</span>
+
             </div>
         </div>
 
@@ -139,7 +302,7 @@
                             <div class="">
                                 <h4 class="tx-20 font-weight-bold mb-1 text-white">
                                     <h4 class="tx-20 font-weight-bold mb-1 text-white">
-                                        {{ \App\Models\Visit::first()->count ?? 0 }}
+                                        {{ \App\Models\SiteVisitor::count() }}
                                     </h4>
                                 </h4>
 
@@ -148,12 +311,11 @@
                         </div>
                     </div>
                 </div>
-                <span id="compositeline2" class="pt-1">3,2,4,6,12,14,8,7,14,16,12,7,8,4,3,2,2,5,6,7</span>
+
             </div>
         </div>
     </div>
     <!-- row closed -->
-
 
     <!-- /row -->
     </div>

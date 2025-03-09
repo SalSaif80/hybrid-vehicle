@@ -17,6 +17,8 @@ return new class extends Migration {
             $table->text('experience'); // Feedback text
             $table->unsignedTinyInteger('rating')->default(5); // Rating from 1 to 5
             $table->boolean('is_enabled')->default(false); // Default disabled
+            $table->boolean('is_read')->default(false); // الرأي غير مقروء افتراضيًا
+
             $table->timestamps();
         });
     }

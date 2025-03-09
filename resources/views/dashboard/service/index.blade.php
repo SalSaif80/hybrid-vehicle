@@ -19,7 +19,7 @@
             <h2>قائمة الخدمات المفردة</h2>
 
             <!-- Button to open the modal -->
-            <button type="button" class="btn btn-outline-primary mb-3" data-toggle="modal" data-target="#addServiceModal">
+            <button class="btn btn-outline-primary mb-3" data-target="#addServiceModal" data-toggle="modal" type="button">
                 إضافة خدمة جديدة
             </button>
             @include('dashboard.service.create')
@@ -33,7 +33,7 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table id="example1" class="table key-buttons text-md-nowrap">
+                        <table class="table key-buttons text-md-nowrap" id="example1">
                             <thead>
                                 <tr>
                                     <th>#</th>
@@ -47,36 +47,51 @@
                                     <tr>
                                         <td>{{ $service->id }}</td>
                                         <td>
-                                            <a
-                                                href="{{ route('services.show', $service->id) }}">{{ $service->service_name }}</a>
+                                            {{-- <a href="{{ route('services.show', $service->id) }}"> --}}
+                                            {{ $service->service_name }}
+                                            {{-- </a> --}}
                                         </td>
-                                        <td>{{ $service->price }} ريال</td>
+                                        <td>
+                                            @if (!empty($service->price))
+                                                {{ $service->price }}
+                                                &nbsp;
+                                                <img alt=""
+                                                    src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                                    width="15px">
+                                            @else
+                                                لا يوجد سعر
+                                            @endif
+                                        </td>
                                         <td>
                                             {{-- <a href="{{ route('services.edit', $service->id) }}"
                                                 class="btn btn-warning">تعديل</a> --}}
-                                            <button type="button" class="btn btn-warning" data-toggle="modal"
-                                                data-target="#editServiceModal-{{ $service->id }}">
+                                            <button class="btn btn-warning"
+                                                data-target="#editServiceModal-{{ $service->id }}" data-toggle="modal"
+                                                type="button">
                                                 تعديل
                                             </button>
                                             @include('dashboard.service.edit')
 
-                                            @if ($service->groups->isNotEmpty())
+                                            @if ($service->groups->isNotEmpty() || $service->visits->isNotEmpty())
                                                 @include('dashboard.service.canNotDelete')
-                                                <button type="button" class="btn btn-info" data-bs-toggle="modal"
-                                                    data-bs-target="#infoModal-{{ $service->id }}">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                                                        <path fill="#e1fc00" d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22" />
+                                                <button class="btn btn-info"
+                                                    data-bs-target="#infoModal-{{ $service->id }}" data-bs-toggle="modal"
+                                                    type="button">
+                                                    <svg height="24" viewBox="0 0 24 24" width="24"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="M11 17h2v-6h-2zm1-8q.425 0 .713-.288T13 8t-.288-.712T12 7t-.712.288T11 8t.288.713T12 9m0 13q-2.075 0-3.9-.788t-3.175-2.137T2.788 15.9T2 12t.788-3.9t2.137-3.175T8.1 2.788T12 2t3.9.788t3.175 2.137T21.213 8.1T22 12t-.788 3.9t-2.137 3.175t-3.175 2.138T12 22"
+                                                            fill="#e1fc00" />
                                                     </svg>
                                                 </button>
                                             @else
-                                                <button type="button" class="btn btn-danger" data-toggle="modal"
-                                                    data-target="#deleteServiceModal-{{ $service->id }}">
+                                                <button class="btn btn-danger"
+                                                    data-target="#deleteServiceModal-{{ $service->id }}"
+                                                    data-toggle="modal" type="button">
                                                     حذف
                                                 </button>
                                                 @include('dashboard.service.delete')
                                             @endif
-
-
 
                                         </td>
                                     </tr>

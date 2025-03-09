@@ -14,26 +14,22 @@ class ServiceController extends Controller
         return view('dashboard.service.index', compact('services'));
     }
 
-    public function show($id)
-    {
-        // Retrieve the service by ID
-        $service = Service::find($id);
+    // public function show($id)
+    // {
+    //     // استرجاع الخدمة باستخدام الـ ID
+    //     $service = Service::find($id);
 
-        // Check if the service exists
-        if (!$service) {
-            return redirect()->route('services.index')->with('error', 'لم يتم العثور على الخدمة');
-        }
+    //     // التحقق إذا كانت الخدمة موجودة
+    //     if (!$service) {
+    //         return redirect()->route('services.index')->with('error', 'لم يتم العثور على الخدمة');
+    //     }
 
-        // Retrieve cars associated with the service
-        $cars_with_service = Car::whereHas('services', function ($query) use ($id) {
-            $query->where('service_id', $id);
-        })
-            ->with('services')
-            ->get();
+    //     // جلب جميع السيارات المرتبطة بالخدمة
+    //     $cars_with_service = $service->cars; // استخدام العلاقة cars()
 
-        // Return the view with the cars and service data
-        return view('dashboard.service.show', compact('cars_with_service', 'service'));
-    }
+    //     // إرجاع العرض مع السيارات وبيانات الخدمة
+    //     return view('dashboard.service.show', compact('cars_with_service', 'service'));
+    // }
 
     public function create()
     {

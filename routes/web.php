@@ -13,7 +13,9 @@ use App\Http\Controllers\GeneralSettingController;
 use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\WorkingHourController;
 use App\Http\Controllers\MediaController;
-
+use App\Http\Controllers\CarTypeController;
+use App\Http\Controllers\CarVisitController;
+use App\Models\Car;
 use App\Models\CustomerOpinion;
 use App\Models\Media;
 
@@ -52,19 +54,35 @@ Route::get('/t', function () {
 
 Route::post('opinions', [CustomerOpinionController::class, 'store'])->name('customer_opinions.store');
 
+Route::get('/test', function () {
+    $cars = Car::with(['carType', 'visits.services'])->get();
+    return response()->json($cars);
+});
+
 Route::middleware('auth')
     ->prefix('h-v-dashboard')
     ->group(function () {
         Route::get('/', function () {
             $averageRating = CustomerOpinion::where('is_enabled', true)->avg('rating');
             $totalRatings = CustomerOpinion::where('is_enabled', true)->count();
-
+            // $unreadOpinions = CustomerOpinion::where('is_read', false)->get();
+            // return $unreadOpinions;
             return view('dashboard.index', compact('averageRating', 'totalRatings'));
         })
             ->middleware(['verified'])
             ->name('dashboard');
 
         Route::resource('cars', CarController::class);
+
+        Route::get('/car/{car_id}/add-visit', [CarVisitController::class, 'create'])->name('visits.create');
+        Route::post('/visits/store', [CarVisitController::class, 'store'])->name('visits.store');
+        Route::get('/visits/{id}/edit', [CarVisitController::class, 'edit'])->name('visits.edit');
+        Route::put('/visits/{id}', [CarVisitController::class, 'update'])->name('visits.update');
+        Route::delete('/car-visits/{id}', [CarVisitController::class, 'destroy'])->name('car_visits.destroy');
+        Route::get('/visits/{id}/print', [CarVisitController::class, 'printVisit'])->name('visit.print');
+        Route::get('/visits/{id}/print/all', [CarVisitController::class, 'printAllVisits'])->name('visit.all.print');
+
+        Route::get('laravel/{id}', [CarController::class, 'laravel']);
         Route::resource('services', ServiceController::class);
 
         Route::get('/invoices', [InvoiceController::class, 'index'])->name('invoices.index');
@@ -112,6 +130,8 @@ Route::middleware('auth')
         Route::get('/media', [MediaController::class, 'dashboardIndex'])->name('dashboard.media');
         Route::post('/media', [MediaController::class, 'store'])->name('media.store');
         Route::delete('/media/{media}', [MediaController::class, 'destroy'])->name('media.destroy');
+
+        Route::resource('car-types', CarTypeController::class);
     });
 
 require __DIR__ . '/auth.php';

@@ -13,6 +13,7 @@ class CustomerOpinionController extends Controller
     public function index()
     {
         $opinions = CustomerOpinion::all();
+        CustomerOpinion::where('is_read', false)->update(['is_read' => true]);
         return view('dashboard.customer_opinion.index', compact('opinions'));
     }
 

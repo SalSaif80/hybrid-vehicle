@@ -71,7 +71,10 @@
                                             @if ($settings->show_price_single_service_section)
                                                 <span class="badge badge-pill"
                                                     style="background: rgba(36, 94, 0, 0.615);">
-                                                    {{ number_format($service->price, 2) }} ريال
+                                                    {{ number_format($service->price, 2) }}
+                                                    &nbsp;
+                                                    <img src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                                        width="20px" alt="">
                                                 </span>
                                             @endif
                                         </li>
@@ -84,15 +87,21 @@
                                 <ul class="list-group mb-3">
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <strong>المجموع قبل الخصم:</strong>
-                                        <span>{{ number_format($group->total_befor_discount, 2) }} ريال</span>
+                                        <span>{{ number_format($group->total_befor_discount, 2) }} &nbsp;
+                                            <img src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                                width="20px" alt=""></span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <strong>قيمة الخصم:</strong>
-                                        <span>{{ $group->discount_value }} ريال</span>
+                                        <span>{{ $group->discount_value }} &nbsp;
+                                            <img src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                                width="20px" alt=""></span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <strong>المجموع بعد الخصم:</strong>
-                                        <span>{{ number_format($group->total_after_discount, 2) }} ريال</span>
+                                        <span>{{ number_format($group->total_after_discount, 2) }} &nbsp;
+                                            <img src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                                width="20px" alt=""></span>
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <strong>الضريبة:</strong>
@@ -100,7 +109,9 @@
                                     </li>
                                     <li class="list-group-item d-flex justify-content-between align-items-center">
                                         <strong>المجموع النهائي:</strong>
-                                        <span>{{ number_format($group->total_with_tax, 2) }} ريال</span>
+                                        <span>{{ number_format($group->total_with_tax, 2) }} &nbsp;
+                                            <img src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                                width="20px" alt=""></span>
                                     </li>
                                 </ul>
                             @endif
@@ -182,7 +193,10 @@
                             @if ($settings->show_price_single_service_section)
                                 <p class="card-text">سعر الخدمة: <strong class="px-1"
                                         style="background: rgba(36, 94, 0, 0.615); color:white;">{{ number_format($service->price, 2) }}
-                                        ريال</strong>
+                                        &nbsp;
+                                        <img src="{{ asset('dashboard/assets/img/Currancy/Saudi_Riyal_Symbol-1.png') }}"
+                                            width="20px" alt="">
+                                    </strong>
                                 </p>
                             @endif
                         </div>

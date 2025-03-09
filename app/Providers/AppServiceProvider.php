@@ -13,6 +13,7 @@ use App\Models\Bank;
 use App\Models\GeneralSetting;
 use App\Models\WorkingHour;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,8 +32,10 @@ class AppServiceProvider extends ServiceProvider
     {
         if (Schema::hasTable('customer_opinions')) {
             view()->share('opinions', CustomerOpinion::where('is_enabled', true)->get());
+            View::share('unreadOpinionsCount', CustomerOpinion::where('is_read', false)->count());
         } else {
             view()->share('opinions', collect()); // Provide an empty collection as a fallback
+            view()->share('unreadOpinionsCount', collect());
         }
 
         if (Schema::hasTable('about_us')) {
@@ -66,7 +69,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if (Schema::hasTable('groups')) {
-            view()->share('group_services', Group::with('services')->get());
+            view()->share('group_services', Group::with('services')->where('is_active', 1)->get());
         } else {
             view()->share('group_services', collect());
         }

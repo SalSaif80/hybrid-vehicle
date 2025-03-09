@@ -25,6 +25,8 @@ class CreateGroupServices extends Component
     public $name;
     public $description;
     public $group_id; // To store the ID of the group being edited
+    public $is_active = true;
+    public $disabled_groups = [];
 
     public $delete_group_id;
 
@@ -32,12 +34,14 @@ class CreateGroupServices extends Component
     {
         $this->tax_rate = GeneralSetting::first()->tax;
         $this->services = Service::all();
-        $this->groups = Group::with('services')->get(); // Assuming 'services' is the correct relationship name
+        // $this->groups = Group::with('services')->where('is_active', 1)->get(); // Assuming 'services' is the correct relationship name
+        $this->fetchGroups();
     }
 
     public function fetchGroups()
     {
-        $this->groups = Group::with('services')->get(); // Fetch all groups with services
+        $this->groups = Group::with('services')->where('is_active', 1)->get(); // المجموعات المفعلة
+        $this->disabled_groups = Group::with('services')->where('is_active', 0)->get(); // المجموعات المعطلة
     }
 
     public function updatedSelectedServiceIds()
@@ -107,16 +111,17 @@ class CreateGroupServices extends Component
 
     public function submit()
     {
-        // Validate inputs
+        // التحقق من المدخلات
         $this->validate([
             'name' => 'required|string',
             'description' => 'nullable|string',
-            'selected_service_ids' => 'nullable|array', // جعل اختيار الخدمات اختياريًا
+            'selected_service_ids' => 'nullable|array',
             'discount_value' => 'nullable|numeric|min:0',
             'tax_rate' => 'nullable|numeric|min:0',
+            'is_active' => 'nullable|boolean', // تأكيد قيمة الحقل الجديد
         ]);
 
-        // Create a new group
+        // إنشاء مجموعة جديدة
         $group = Group::create([
             'name' => $this->name,
             'description' => $this->description,
@@ -125,9 +130,10 @@ class CreateGroupServices extends Component
             'total_after_discount' => $this->total_after_discount,
             'tax_rate' => $this->tax_rate,
             'total_with_tax' => $this->total_with_tax,
+            'is_active' => $this->is_active, // إضافة قيمة النشاط
         ]);
 
-        // Attach selected services to the group if any
+        // إرفاق الخدمات المحددة للمجموعة
         if (!empty($this->selected_service_ids)) {
             foreach ($this->selected_service_ids as $service_id) {
                 GroupService::create([
@@ -137,6 +143,7 @@ class CreateGroupServices extends Component
             }
         }
 
+        // إعادة تعيين الحقول
         $this->resetFields();
         $this->returnToIndex();
         session()->flash('message', 'تم إنشاء الخدمات المتعددة بنجاح!');
@@ -169,7 +176,7 @@ class CreateGroupServices extends Component
         $this->validate([
             'name' => 'required|string',
             'description' => 'nullable|string',
-            'selected_service_ids' => 'required|array',
+            'selected_service_ids' => 'nullable|array',
             'discount_value' => 'nullable|numeric|min:0',
             'tax_rate' => 'nullable|numeric|min:0',
         ]);
@@ -195,6 +202,21 @@ class CreateGroupServices extends Component
         session()->flash('message', 'تم تحديث الخدمات المتعددة بنجاح!');
     }
 
+    public function toggleActive($groupId)
+    {
+        $group = Group::find($groupId);
+        if ($group) {
+            // تبديل حالة التفعيل
+            $group->is_active = !$group->is_active;
+            $group->save();
+
+            // تحديث البيانات بعد التعديل
+            $this->fetchGroups();
+
+            session()->flash('message', 'تم تغيير حالة المجموعة بنجاح!');
+        }
+    }
+
     public function deleteGroup($groupId)
     {
         $group = Group::findOrFail($groupId);
@@ -213,7 +235,8 @@ class CreateGroupServices extends Component
             'is_index_page' => $this->is_index_page,
             'is_edit_page' => $this->is_edit_page,
             'services' => $this->services,
-            'groups' => $this->groups,
+            'groups' => $this->groups, // المجموعات المفعلة
+            'disabled_groups' => $this->disabled_groups, // المجموعات المعطلة
         ]);
     }
 }

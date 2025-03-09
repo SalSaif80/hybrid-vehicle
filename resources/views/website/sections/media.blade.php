@@ -8,11 +8,11 @@
                 <div class="col-6 col-md-4">
                     <div class="gallery-item">
                         @if (Str::endsWith($item->file_path, ['jpg', 'jpeg', 'png']))
-                            <a href="{{ asset($item->file_path) }}" data-fancybox="gallery">
-                                <img src="{{ asset($item->file_path) }}" class="img-fluid" alt="صورة">
+                            <a data-fancybox="gallery" href="{{ asset($item->file_path) }}">
+                                <img alt="صورة" class="img-fluid" src="{{ asset($item->file_path) }}">
                             </a>
                         @elseif (Str::endsWith($item->file_path, ['mp4', 'mov', 'avi']))
-                            <a href="{{ asset($item->file_path) }}" data-fancybox="gallery" data-type="video">
+                            <a data-fancybox="gallery" data-type="video" href="{{ asset($item->file_path) }}">
                                 <video class="img-fluid" playsinline>
                                     <source src="{{ asset($item->file_path) }}" type="video/mp4">
                                 </video>

@@ -24,7 +24,7 @@
     <!-- /Loader -->
     @include('dashboard.layouts.main-sidebar')
     <!-- main-content -->
-    <div class="main-content app-content">
+    <div class="main-content app-content ">
         @include('dashboard.layouts.main-header')
         <!-- container -->
         <div class="">

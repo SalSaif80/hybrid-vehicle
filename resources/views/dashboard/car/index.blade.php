@@ -23,7 +23,7 @@
 
         <div class="col-xl-12">
             <h2>قائمة السيارات</h2>
-            <a href="{{ route('cars.create') }}" class="btn btn-outline-primary mb-3">إضافة سيارة جديدة</a>
+            <a class="btn btn-outline-primary mb-3" href="{{ route('cars.create') }}">إضافة سيارة جديدة</a>
             <div class="card mg-b-20">
                 <div class="card-header pb-0">
                     <div class="d-flex justify-content-between">
@@ -33,22 +33,16 @@
                 </div>
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table id="example1" class="table key-buttons text-md-nowrap">
+
+                        <table class="table key-buttons text-md-nowrap" id="example1">
                             <thead>
                                 <tr>
+                                    <th class="border-bottom-0">رقم</th>
                                     <th class="border-bottom-0">اسم السيارة</th>
+                                    <th class="border-bottom-0">نوع السيارة</th>
                                     <th class="border-bottom-0">لوحة السيارة</th>
-                                    <th class="border-bottom-0">موديل السيارة</th>
-                                    <th class="border-bottom-0">صاحب السيارة</th>
-                                    <th class="border-bottom-0">رقم الهاتف</th>
-                                    <th class="border-bottom-0">الإيميل</th>
-                                    <th class="border-bottom-0">الحالة</th>
-                                    <th class="border-bottom-0">الإجمالي</th>
-                                    <th class="border-bottom-0">قيمة الخصم</th>
-                                    <th class="border-bottom-0">الإجمالي بعد الخصم</th>
-                                    <th class="border-bottom-0">القيمة المضافة</th>
-                                    <th class="border-bottom-0">الإجمالي بعد القيمة المضافة</th>
-                                    <th class="border-bottom-0">الخدمات</th>
+                                    <th class="border-bottom-0">رقم جوال صاحب السيارة</th>
+                                    <th class="border-bottom-0">عدد الزيارات</th>
                                     <th class="border-bottom-0">أُضيف في</th>
                                     <th class="border-bottom-0">إجراءات</th>
                                 </tr>
@@ -56,64 +50,87 @@
                             <tbody>
                                 @foreach ($cars as $car)
                                     <tr>
-                                        <td><a href={{ route("invoices.print", $car->id) }}>{{ $car->car_name }}</a></td>
+
+                                        <td>{{ $loop->iteration }}</td>
+                                        <td>{{ $car->car_name }}</td>
+                                        <td>{{ $car->carType->name }}</td>
                                         <td>{{ $car->license_plate }}</td>
-                                        <td>{{ $car->model_year }}</td>
-                                        <td>{{ $car->owner_name }}</td>
                                         <td>
-                                            <a href="https://wa.me/{{ $car->phone_number }}"
-                                                target="_blank">{{ $car->phone_number }}</a>
+                                            <a class="text-success" href="https://wa.me/{{ $car->phone_number }}"
+                                                target="_blank">
+                                                {{ $car->phone_number }}
+                                            </a>
                                         </td>
-                                        <td>{{ $car->email }}</td>
+
                                         <td>
-                                            @switch($car->status)
-                                                @case(0)
-                                                    <span class="badge bg-warning">قيد الإصلاح</span>
-                                                @break
+                                            <button class="btn btn-primary btn-sm"
+                                                data-target="#visitsModal{{ $car->id }}" data-toggle="modal">
+                                                {{ $car->visits->count() }}
+                                            </button>
 
-                                                @case(1)
-                                                    <span class="badge bg-info">جاهزة للاستلام</span>
-                                                @break
-
-                                                @case(2)
-                                                    <span class="badge bg-success">تم الاستلام</span>
-                                                @break
-
-                                                @default
-                                                    <span class="badge bg-secondary">غير معروف</span>
-                                            @endswitch
+                                            <!-- Modal -->
+                                            @include('dashboard.car.visitsModal')
                                         </td>
-                                        <td>{{ $car->total_price }}</td>
-                                        <td>{{ $car->discount }}</td>
-                                        @php
-                                            $totalAfterDiscount = $car->total_price - $car->discount;
-                                        @endphp
-                                        <td>{{ $totalAfterDiscount }}</td>
-                                        <td>{{ $car->tax }}</td>
-                                        <td>{{ ($car->tax * $totalAfterDiscount) / 100 + $totalAfterDiscount }}</td>
 
+                                        <td dir="ltr">{{ $car->created_at->format('Y-m-d') }}</td>
                                         <td>
-                                            <ul id="serviceList_{{ $car->id }}">
-                                                @foreach ($car->services as $index => $service)
-                                                    <li class="{{ $index > 1 ? 'd-none' : '' }}">
-                                                        {{ Str::limit($service->service_name, 25) }}
+                                            <div class="dropdown">
+                                                <button aria-expanded="false" class="btn btn-secondary dropdown-toggle"
+                                                    data-toggle="dropdown" id="actionsDropdown{{ $car->id }}"
+                                                    type="button">
+                                                    الإجراءات
+                                                </button>
+                                                <ul aria-labelledby="actionsDropdown{{ $car->id }}"
+                                                    class="dropdown-menu">
+
+                                                    <li>
+                                                        <a class="dropdown-item text-primary"
+                                                            href="{{ route('visits.create', ['car_id' => $car->id]) }}">
+                                                            <i class="fas fa-plus"></i> إضافة زيارة
+                                                        </a>
+
                                                     </li>
-                                                @endforeach
-                                            </ul>
 
-                                            @if ($car->services->count() > 2)
-                                                <button class="badge btn-info-gradient toggleButton"
-                                                    data-car-id="{{ $car->id }}">عرض المزيد</button>
-                                            @endif
+                                                    <li>
+                                                        <a class="dropdown-item text-success"
+                                                            href="{{ route('visit.all.print', $car->id) }}" target="blank">
+                                                            <i class="fas fa-print"></i> طباعة تقرير السيارة الكامل
+                                                        </a>
 
+                                                    </li>
+
+                                                    <li>
+                                                        <a class="dropdown-item text-warning"
+                                                            href="{{ route('cars.edit', $car->id) }}">
+                                                            <i class="fas fa-edit"></i> تعديل
+                                                        </a>
+                                                    </li>
+                                                    <li>
+                                                        @if (!$car->visits->isNotEmpty())
+                                                            <!-- زر فتح المودال -->
+                                                            <button class="dropdown-item text-danger"
+                                                                data-bs-target="#confirmDeleteModal{{ $car->id }}"
+                                                                data-bs-toggle="modal" type="button">
+                                                                <i class="fas fa-trash-alt"></i> حذف
+                                                            </button>
+                                                        @else
+                                                            <!-- زر فتح مودال التنبيه -->
+                                                            <button class="dropdown-item bg-info text-dark fw-bold"
+                                                                data-bs-target="#alertModal{{ $car->id }}"
+                                                                data-bs-toggle="modal" type="button">
+                                                                <i class="fas fa-exclamation-triangle"></i> لا يمكن حذفه
+                                                            </button>
+                                                        @endif
+
+                                                    </li>
+
+                                                </ul>
+                                            </div>
                                         </td>
 
-                                        <td dir="ltr">{{ $car->created_at->format('Y-m-d H:i a') }}</td>
-                                        <td>
-                                            <a href="{{ route('cars.edit', $car->id) }}" class="btn btn-warning">تعديل</a>
-                                            
-                                        </td>
                                     </tr>
+                                    @include('dashboard.car.confirmDeleteModal')
+                                    @include('dashboard.car.canNotDeleteCarModal')
                                 @endforeach
                             </tbody>
                         </table>
@@ -136,27 +153,5 @@
     <script src="{{ URL::asset('dashboard/assets/plugins/datatable/js/responsive.bootstrap4.min.js') }}"></script>
     <!--Internal  Datatable js -->
     <script src="{{ URL::asset('dashboard/assets/js/table-data.js') }}"></script>
-    <script>
-        const toggleButtons = document.querySelectorAll('.toggleButton');
-
-        toggleButtons.forEach(button => {
-            button.addEventListener('click', function() {
-                const carId = this.getAttribute('data-car-id');
-                const serviceList = document.getElementById(`serviceList_${carId}`);
-                const services = serviceList.getElementsByTagName('li');
-
-                const isExpanded = this.textContent === 'عرض أقل';
-
-                // Toggle visibility of services
-                for (let i = 2; i < services.length; i++) {
-                    services[i].classList.toggle('d-none', isExpanded);
-                }
-
-                // Change button text
-                this.textContent = isExpanded ? 'عرض المزيد' : 'عرض أقل';
-            });
-        });
-    </script>
-
 
 @endsection
