@@ -3,6 +3,7 @@
 namespace App\Exceptions;
 
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Http\Exceptions\PostTooLargeException;
 use Throwable;
 
 class Handler extends ExceptionHandler
@@ -43,6 +44,19 @@ class Handler extends ExceptionHandler
     {
         $this->reportable(function (Throwable $e) {
             //
+        });
+
+        // Handle PostTooLargeException
+        $this->renderable(function (PostTooLargeException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'error' => 'حجم الملف كبير جداً. يرجى تقليل حجم الملف والمحاولة مرة أخرى.'
+                ], 413);
+            }
+
+            return back()->withErrors([
+                'error' => 'حجم الملف كبير جداً. الحد الأقصى المسموح هو ' . ini_get('post_max_size') . '. يرجى تقليل حجم الملف والمحاولة مرة أخرى.'
+            ])->withInput();
         });
     }
 }
