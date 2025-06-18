@@ -3,7 +3,7 @@
 @section('title', 'معلومات عن اعرف عنا')
 
 @section('content')
-    <div class="container mt-5">
+    <div class="container-fluid mt-5">
         <h2>معلومات عن اعرف عنا</h2>
         <button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#createAboutUsModal">
             إضافة معلومات جديدة

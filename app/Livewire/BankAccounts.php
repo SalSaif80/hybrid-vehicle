@@ -10,9 +10,11 @@ class BankAccounts extends Component
 {
     public $banks, $name, $bank_id, $account_number, $selectedBank, $selectedAccount;
     public $showBankModal = false,
-        $showAccountModal = false;
+        $showAccountModal = false,
+        $showDeleteModal = false;
     public $isEditingBank = false,
         $isEditingAccount = false;
+    public $deleteType, $deleteId, $deleteMessage;
 
     public function render()
     {
@@ -57,15 +59,30 @@ class BankAccounts extends Component
         $this->showBankModal = true;
     }
 
-    // حذف البنك
-    public function deleteBank($id)
+    // تأكيد حذف البنك
+    public function confirmDeleteBank($id)
     {
         $bank = Bank::find($id);
-        if ($bank->accounts()->count() == 0) {
-            $bank->delete();
-        } else {
+        if ($bank->accounts()->count() > 0) {
             session()->flash('error', 'لا يمكن حذف البنك لوجود حسابات مرتبطة به');
+            return;
         }
+
+        $this->deleteType = 'bank';
+        $this->deleteId = $id;
+        $this->deleteMessage = 'هل أنت متأكد من حذف البنك "' . $bank->name . '"؟';
+        $this->showDeleteModal = true;
+    }
+
+    // حذف البنك
+    public function deleteBank()
+    {
+        $bank = Bank::find($this->deleteId);
+        if ($bank) {
+            $bank->delete();
+        }
+        $this->cancelDelete();
+        $this->banks = Bank::with('accounts')->get();
     }
 
     // فتح مودال لإضافة حساب
@@ -122,10 +139,44 @@ class BankAccounts extends Component
         $this->showAccountModal = true;
     }
 
-    // حذف الحساب
-    public function deleteAccount($id)
+    // تأكيد حذف الحساب
+    public function confirmDeleteAccount($id)
     {
-        Account::find($id)->delete();
+        $account = Account::find($id);
+        $this->deleteType = 'account';
+        $this->deleteId = $id;
+        $this->deleteMessage = 'هل أنت متأكد من حذف الحساب رقم "' . $account->account_number . '"؟';
+        $this->showDeleteModal = true;
+    }
+
+    // حذف الحساب
+    public function deleteAccount()
+    {
+        $account = Account::find($this->deleteId);
+        if ($account) {
+            $account->delete();
+        }
+        $this->cancelDelete();
+        $this->banks = Bank::with('accounts')->get();
+    }
+
+    // تأكيد الحذف
+    public function confirmDelete()
+    {
+        if ($this->deleteType == 'bank') {
+            $this->deleteBank();
+        } elseif ($this->deleteType == 'account') {
+            $this->deleteAccount();
+        }
+    }
+
+    // إلغاء الحذف
+    public function cancelDelete()
+    {
+        $this->showDeleteModal = false;
+        $this->deleteType = null;
+        $this->deleteId = null;
+        $this->deleteMessage = '';
     }
 
     // إعادة ضبط الحقول

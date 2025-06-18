@@ -15,7 +15,7 @@
 @section('content')
     <div class="mt-5">
 
-        <div class="container">
+        <div class="container-fluid">
             <div class="card ">
                 <div class="card-header pb-0">
                     <div class="d-flex justify-content-between">
