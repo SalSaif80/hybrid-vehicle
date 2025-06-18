@@ -36,26 +36,6 @@
 
             @include('dashboard.media.create')
 
-                                    <!-- معلومات الرفع -->
-            <div class="alert alert-info">
-                <strong>معلومات الرفع الحالية:</strong>
-                الحد الأقصى للملف الواحد: {{ ini_get('upload_max_filesize') ?: '2M' }} |
-                الحد الأقصى لجميع الملفات: {{ ini_get('post_max_size') }} |
-                الحد الأقصى لوقت الرفع: {{ ini_get('max_execution_time') }} ثانية
-            </div>
-
-            @if((ini_get('upload_max_filesize') ?: '2M') == '2M' || ini_get('post_max_size') == '8M')
-            <div class="alert alert-warning">
-                <strong>تنبيه:</strong> الحدود الحالية قد تكون صغيرة للفيديوهات.
-                لزيادة الحدود، قم بتعديل ملف <code>C:\php-8.3\php.ini</code> وغيّر:
-                <br>
-                <code>upload_max_filesize = 50M</code><br>
-                <code>post_max_size = 100M</code><br>
-                <code>max_execution_time = 300</code><br>
-                ثم أعد تشغيل الخادم.
-            </div>
-            @endif
-
             <div class="card mg-b-20">
                 <div class="card-header pb-0">
                     <div class="d-flex justify-content-between">

@@ -42,7 +42,7 @@
 document.getElementById('fileInput').addEventListener('change', function(e) {
     const previewContainer = document.getElementById('preview-container');
     const filePreview = document.getElementById('file-preview');
-    const maxFileSize = 2 * 1024 * 1024; // 2MB in bytes (matching PHP settings)
+    const maxFileSize = 2 * 1024 * 1024 * 1024 ; // 2MB in bytes (matching PHP settings)
     let hasError = false;
 
     if (e.target.files.length > 0) {

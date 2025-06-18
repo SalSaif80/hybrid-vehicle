@@ -38,7 +38,7 @@
 @endsection
 
 @section('content')
-    <div class="container mt-5">
+    <div class="container-fluid mt-5">
         <div class="card p-4" id="create-car-form">
             <h2>إضافة سيارة</h2>
             <form action="{{ route('cars.store') }}" class="row" method="POST">

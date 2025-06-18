@@ -17,21 +17,14 @@ class MediaController extends Controller
 
     public function store(Request $request)
     {
-        try {
-            // التحقق من حجم POST قبل التحقق من الملفات
-            $maxPostSize = $this->getMaxPostSize();
-            $contentLength = $request->server('CONTENT_LENGTH');
 
-            if ($contentLength > $maxPostSize) {
-                return back()->withErrors([
-                    'error' => "حجم الملفات المرفوعة كبير جداً. الحد الأقصى المسموح: " . $this->formatBytes($maxPostSize)
-                ]);
-            }
+        try {
+
 
             // Validate the incoming request
             // الحصول على الحد الأقصى للملف من إعدادات PHP
             $maxFileSize = $this->convertToBytes(ini_get('upload_max_filesize') ?: '2M');
-            $maxFileSizeKB = $maxFileSize / 1024; // Convert to KB for validation
+            $maxFileSizeKB = $maxFileSize / 1024 * 1024; // Convert to KB for validation
 
             $request->validate([
                 'files.*' => 'required|file|mimes:jpg,jpeg,png,gif,mp4,mov,avi,mkv|max:' . $maxFileSizeKB,
