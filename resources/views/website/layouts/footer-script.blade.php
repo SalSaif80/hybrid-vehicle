@@ -76,4 +76,5 @@
     });
 </script>
 
+@livewireScripts
 @yield('js')
