@@ -35,7 +35,7 @@
 @endsection
 
 @section('content')
-    <div class="container mt-5">
+    <div class="container-fluid mt-5">
         <div class="card p-4" id="edit-car-form">
             <h2>تعديل بيانات السيارة</h2>
             <form action="{{ route('cars.update', $car->id) }}" class="row" method="POST">
