@@ -77,6 +77,12 @@
                     type="number" value="{{ $visit->mileage }}">
             </div>
 
+            <div class="form-group">
+                <label for="notes">ملاحظات</label>
+                <textarea class="form-control" id="notes" name="notes" placeholder="أدخل ملاحظاتك هنا..." rows="4"
+                    style="font-size: 24px; font-weight: bold;">{{ old('notes', $visit->notes) }}</textarea>
+            </div>
+
             <h4 class="mt-4 text-center text-primary">الخدمات المتاحة</h4>
             <div class="row g-4">
                 @forelse ($services as $service)
