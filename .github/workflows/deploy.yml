@@ -21,7 +21,7 @@ jobs:
           HOST: ${{ secrets.DEPLOY_HOST }}
           PORT: ${{ secrets.DEPLOY_PORT || '22' }}
           USERNAME: ${{ secrets.DEPLOY_USER }}
-          KEY: ${{ secrets.DEPLOY_KEY }}
+          KEY: ${{ secrets.DEPLOY_KEY || secrets.SSH_PRIVATE_KEY }}
           KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
           DEST: ${{ secrets.DEPLOY_PATH }}
         run: |
@@ -31,7 +31,12 @@ jobs:
           umask 077
           tmp=$(mktemp -d)
           trap 'rm -rf "$tmp"' EXIT
-          printf '%s\n' "$KEY" > "$tmp/key"
+          printf '%s\n' "$KEY" | tr -d '\r' | sed 's/\\n/\n/g' > "$tmp/key"
+          unset KEY
+          if ! ssh-keygen -y -P '' -f "$tmp/key" >/dev/null 2>&1; then
+            echo '::error::Check DEPLOY_KEY or fallback SSH_PRIVATE_KEY. Expected a complete private deployment key without a passphrase.'
+            exit 1
+          fi
           printf '%s\n' "$KNOWN" > "$tmp/hosts"
           ssh -i "$tmp/key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$tmp/hosts" -p "$PORT" -- "$USERNAME@$HOST" \
