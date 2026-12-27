@@ -145,7 +145,7 @@
                                                         <div>
                                                             <p class=" whitespace-nowrap text-slate-400 text-center">
                                                                 تاريخ
-                                                                الزيارة</p>
+                                                                تسجيل السيارة</p>
                                                             <p
                                                                 class="whitespace-nowrap font-bold text-main text-center">
                                                                 {{ $car->created_at }}
@@ -282,6 +282,7 @@
                             <div class="visit-details">
                                 <p><span class="label">التاريخ:</span> {{ $visit->visit_date }}</p>
                                 <p><span class="label">الممشى:</span> {{ number_format($visit->mileage) }} كم</p>
+                                <p><span class="label">الملاحظات:</span> {{ $visit->notes ?? 'لا يوجد' }}</p>
                                 <p><span class="label">الإجمالي قبل الخصم:</span>
                                     {{ number_format($visit->total_price, 2) }} ريال</p>
                                 <p><span class="label">الخصم:</span> {{ number_format($visit->discount, 2) }} ريال</p>
