@@ -19,14 +19,14 @@ jobs:
         shell: bash
         env:
           HOST: ${{ secrets.DEPLOY_HOST }}
-          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
+          PORT: ${{ secrets.DEPLOY_PORT || '65002' }}
           USERNAME: ${{ secrets.DEPLOY_USER }}
           KEY: ${{ secrets.DEPLOY_KEY || secrets.SSH_PRIVATE_KEY }}
-          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+          FINGERPRINT: ${{ secrets.DEPLOY_HOST_FINGERPRINT }}
           DEST: ${{ secrets.DEPLOY_PATH }}
         run: |
           set -euo pipefail
-          : "${HOST:?}" "${USERNAME:?}" "${KEY:?}" "${KNOWN:?}" "${DEST:?}"
+          : "${HOST:?}" "${USERNAME:?}" "${KEY:?}" "${FINGERPRINT:?}" "${DEST:?}"
           [[ "$DEST" =~ ^/[a-zA-Z0-9_./-]+$ && "$PORT" =~ ^[0-9]+$ ]]
           umask 077
           tmp=$(mktemp -d)
@@ -37,7 +37,13 @@ jobs:
             echo '::error::Check DEPLOY_KEY or fallback SSH_PRIVATE_KEY. Expected a complete private deployment key without a passphrase.'
             exit 1
           fi
-          printf '%s\n' "$KNOWN" > "$tmp/hosts"
+          ssh-keyscan -T 10 -p "$PORT" -t ed25519 "$HOST" > "$tmp/hosts"
+          test "$(wc -l < "$tmp/hosts")" -eq 1
+          actual=$(ssh-keygen -lf "$tmp/hosts" -E sha256 | awk '{print $2}')
+          if [[ "$actual" != "$FINGERPRINT" ]]; then
+            echo '::error::Server ED25519 fingerprint differs from the trusted Hostinger fingerprint'
+            exit 1
+          fi
           ssh -i "$tmp/key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$tmp/hosts" -p "$PORT" -- "$USERNAME@$HOST" \
             "bash -se -- '$DEST' '$GITHUB_SHA'" <<'REMOTE'
@@ -46,6 +52,8 @@ jobs:
           test -f .env && test -f artisan || exit 1
           test "$(git branch --show-current)" = main
           test -z "$(git status --porcelain --untracked-files=no)"
+          [[ "$(git remote get-url origin)" =~ ^(https://github.com/|git@github.com:)SalSaif80/hybrid-vehicle(\.git)?$ ]]
+          for tool in composer php npm; do command -v "$tool" >/dev/null || { echo "Missing $tool on server"; exit 1; }; done
           git fetch origin refs/heads/main
           if [[ "$(git rev-parse FETCH_HEAD)" != "$2" ]]; then
             echo 'Skipping superseded commit'
