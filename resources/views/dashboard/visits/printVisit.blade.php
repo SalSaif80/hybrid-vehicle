@@ -150,6 +150,7 @@
                                         <p>ممشى السيارة: <span class="font-bold">{{ $visit->mileage ?? 'لا يوجد' }}
                                                 كم</span>
                                         </p>
+                                        <p>الملاحظات: <span class="font-bold">{{ $visit->notes ?? 'لا يوجد' }}</span></p>
                                     </div>
                                 </td>
                                 <td class="w-1/2 align-top text-right">

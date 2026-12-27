@@ -25,6 +25,7 @@ class CarVisitController extends Controller
         $validatedData = $request->validate([
             'car_id' => 'required|exists:cars,id',
             'mileage' => 'nullable|integer',
+            'notes' => 'nullable|string',
             'total_price' => 'required|numeric',
             'discount' => 'nullable|numeric',
             'tax' => 'required|numeric',
@@ -36,6 +37,7 @@ class CarVisitController extends Controller
         $visit = CarVisit::create([
             'car_id' => $validatedData['car_id'],
             'mileage' => $validatedData['mileage'] ?? null,
+            'notes' => $validatedData['notes'] ?? null,
             'total_price' => $validatedData['total_price'],
             'discount' => $validatedData['discount'] ?? 0,
             'tax' => $validatedData['tax'],
@@ -67,6 +69,7 @@ class CarVisitController extends Controller
     {
         $validatedData = $request->validate([
             'mileage' => 'nullable|integer',
+            'notes' => 'nullable|string',
             'total_price' => 'required|numeric',
             'discount' => 'nullable|numeric',
             'tax' => 'required|numeric',
@@ -79,6 +82,7 @@ class CarVisitController extends Controller
         // تحديث البيانات الأساسية
         $visit->update([
             'mileage' => $validatedData['mileage'] ?? null,
+            'notes' => $validatedData['notes'] ?? null,
             'total_price' => $validatedData['total_price'],
             'discount' => $validatedData['discount'] ?? 0,
             'tax' => $validatedData['tax'],
