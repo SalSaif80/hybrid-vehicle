@@ -27,7 +27,18 @@ jobs:
         run: |
           set -euo pipefail
           : "${HOST:?}" "${USERNAME:?}" "${KEY:?}" "${FINGERPRINT:?}" "${DEST:?}"
-          [[ "$DEST" =~ ^/[a-zA-Z0-9_./-]+$ && "$PORT" =~ ^[0-9]+$ ]]
+          fail() { echo "::error::$1"; exit 1; }
+          for field in HOST PORT USERNAME FINGERPRINT DEST; do
+            value=${!field}
+            value="${value#"${value%%[![:space:]]*}"}"
+            value="${value%"${value##*[![:space:]]}"}"
+            printf -v "$field" '%s' "$value"
+          done
+          [[ "$DEST" =~ ^/[a-zA-Z0-9_./-]+$ ]] || fail 'DEPLOY_PATH must be an absolute path without quotes or spaces'
+          [[ "$PORT" =~ ^[0-9]+$ ]] || fail 'Invalid DEPLOY_PORT'
+          [[ "$HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || fail 'DEPLOY_HOST must contain only the host, without port or SSH command'
+          [[ "$USERNAME" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_-]*$ ]] || fail 'Invalid DEPLOY_USER'
+          [[ "$FINGERPRINT" =~ ^SHA256:[A-Za-z0-9+/]{43}$ ]] || fail 'DEPLOY_HOST_FINGERPRINT must be SHA256: followed by 43 characters (Hostinger ED25519)'
           umask 077
           tmp=$(mktemp -d)
           trap 'rm -rf "$tmp"' EXIT
@@ -37,22 +48,27 @@ jobs:
             echo '::error::Check DEPLOY_KEY or fallback SSH_PRIVATE_KEY. Expected a complete private deployment key without a passphrase.'
             exit 1
           fi
-          ssh-keyscan -T 10 -p "$PORT" -t ed25519 "$HOST" > "$tmp/hosts"
-          test "$(wc -l < "$tmp/hosts")" -eq 1
+          echo 'Deployment key parsed. Checking Hostinger SSH endpoint'
+          ssh-keyscan -T 10 -p "$PORT" -t ed25519 "$HOST" > "$tmp/hosts" 2>/dev/null || fail 'No ED25519 host key received. Check DEPLOY_HOST, DEPLOY_PORT, SSH access and firewall rules'
+          test "$(wc -l < "$tmp/hosts")" -eq 1 || fail 'Expected exactly one ED25519 host key'
           actual=$(ssh-keygen -lf "$tmp/hosts" -E sha256 | awk '{print $2}')
           if [[ "$actual" != "$FINGERPRINT" ]]; then
             echo '::error::Server ED25519 fingerprint differs from the trusted Hostinger fingerprint'
             exit 1
           fi
-          ssh -i "$tmp/key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
+          echo 'Host fingerprint verified. Connecting via SSH'
+          ssh -o ConnectTimeout=15 -i "$tmp/key" -o BatchMode=yes -o StrictHostKeyChecking=yes \
             -o UserKnownHostsFile="$tmp/hosts" -p "$PORT" -- "$USERNAME@$HOST" \
             "bash -se -- '$DEST' '$GITHUB_SHA'" <<'REMOTE'
           set -euo pipefail
-          cd "$1"
-          test -f .env && test -f artisan || exit 1
-          test "$(git branch --show-current)" = main
-          test -z "$(git status --porcelain --untracked-files=no)"
-          [[ "$(git remote get-url origin)" =~ ^(https://github.com/|git@github.com:)SalSaif80/hybrid-vehicle(\.git)?$ ]]
+          fail() { echo "::error::$1"; exit 1; }
+          echo 'SSH authenticated. Checking project'
+          cd "$1" || fail 'Cannot enter DEPLOY_PATH'
+          test -f artisan || fail 'No artisan in DEPLOY_PATH'
+          test -f .env || fail 'Missing server .env in DEPLOY_PATH'
+          test "$(git branch --show-current)" = main || fail 'Expected a Git checkout on main at DEPLOY_PATH'
+          test -z "$(git status --porcelain --untracked-files=no)" || fail 'Tracked files modified on server'
+          [[ "$(git remote get-url origin)" =~ ^(https://github.com/|git@github.com:)SalSaif80/hybrid-vehicle(\.git)?$ ]] || fail 'Unexpected Git origin on server'
           for tool in composer php npm; do command -v "$tool" >/dev/null || { echo "Missing $tool on server"; exit 1; }; done
           git fetch origin refs/heads/main
           if [[ "$(git rev-parse FETCH_HEAD)" != "$2" ]]; then
@@ -60,7 +76,7 @@ jobs:
             exit 0
           fi
           git merge --ff-only "$2"
-          test "$(git rev-parse HEAD)" = "$2"
+          test "$(git rev-parse HEAD)" = "$2" || fail 'Server commit differs from deployment commit'
           composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
           npm ci --include=dev
           npm run build
