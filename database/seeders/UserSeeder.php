@@ -16,5 +16,11 @@ class UserSeeder extends Seeder
             'email' => 'admin@admin.com',
             'password' => Hash::make('11111111'), // تشفير كلمة المرور
         ]);
+
+        User::create([
+            'name' => 'المدير 2 ',
+            'email' => 'ad@ad.com',
+            'password' => Hash::make('11111111'), // تشفير كلمة المرور
+        ]);
     }
 }
